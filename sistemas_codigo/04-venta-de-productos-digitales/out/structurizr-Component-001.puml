@@ -1,0 +1,64 @@
+@startuml
+set separator none
+title Venta de Productos Digitales - Aplicación Web - Components
+
+left to right direction
+
+skinparam {
+  arrowFontSize 10
+  defaultTextAlignment center
+  wrapWidth 200
+  maxMessageSize 100
+}
+
+hide stereotype
+
+skinparam rectangle<<VentadeProductosDigitales.APIdeTiendaDigital>> {
+  BackgroundColor #438dd5
+  FontColor #ffffff
+  BorderColor #2e6295
+  shadowing false
+}
+skinparam rectangle<<AlmacenamientodeArchivos>> {
+  BackgroundColor #999999
+  FontColor #ffffff
+  BorderColor #6b6b6b
+  shadowing false
+}
+skinparam database<<VentadeProductosDigitales.BasedeDatos>> {
+  BackgroundColor #438dd5
+  FontColor #ffffff
+  BorderColor #2e6295
+  shadowing false
+}
+skinparam person<<Comprador>> {
+  BackgroundColor #08427b
+  FontColor #ffffff
+  BorderColor #052e56
+  shadowing false
+}
+skinparam rectangle<<PasareladePago>> {
+  BackgroundColor #999999
+  FontColor #ffffff
+  BorderColor #6b6b6b
+  shadowing false
+}
+skinparam rectangle<<ServiciodeDescargas>> {
+  BackgroundColor #999999
+  FontColor #ffffff
+  BorderColor #6b6b6b
+  shadowing false
+}
+
+rectangle "==Servicio de Descargas\n<size:10>[Software System]</size>\n\nSistema para entrega de archivos digitales." <<ServiciodeDescargas>> as ServiciodeDescargas
+person "==Comprador\n<size:10>[Person]</size>\n\nUsuario que compra productos digitales descargables." <<Comprador>> as Comprador
+rectangle "==Almacenamiento de Archivos\n<size:10>[Software System]</size>\n\nGuarda archivos digitales para descarga." <<AlmacenamientodeArchivos>> as AlmacenamientodeArchivos
+rectangle "==API de Tienda Digital\n<size:10>[Container: Node.js]</size>\n\nManeja lógica de negocio, pagos y entregas." <<VentadeProductosDigitales.APIdeTiendaDigital>> as VentadeProductosDigitales.APIdeTiendaDigital
+database "==Base de Datos\n<size:10>[Container: PostgreSQL]</size>\n\nAlmacena productos, usuarios y transacciones." <<VentadeProductosDigitales.BasedeDatos>> as VentadeProductosDigitales.BasedeDatos
+rectangle "==Pasarela de Pago\n<size:10>[Software System]</size>\n\nSistema externo para procesar pagos." <<PasareladePago>> as PasareladePago
+
+VentadeProductosDigitales.APIdeTiendaDigital .[#707070,thickness=2].> VentadeProductosDigitales.BasedeDatos : "<color:#707070>Lee/escribe datos"
+VentadeProductosDigitales.APIdeTiendaDigital .[#707070,thickness=2].> AlmacenamientodeArchivos : "<color:#707070>Accede archivos"
+VentadeProductosDigitales.APIdeTiendaDigital .[#707070,thickness=2].> PasareladePago : "<color:#707070>Procesa pagos"
+VentadeProductosDigitales.APIdeTiendaDigital .[#707070,thickness=2].> ServiciodeDescargas : "<color:#707070>Entrega archivos"
+@enduml

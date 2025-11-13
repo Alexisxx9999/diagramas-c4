@@ -1,0 +1,100 @@
+@startuml
+set separator none
+title Tienda en Línea Simple - Containers
+
+left to right direction
+
+skinparam {
+  arrowFontSize 10
+  defaultTextAlignment center
+  wrapWidth 200
+  maxMessageSize 100
+}
+
+hide stereotype
+
+skinparam rectangle<<TiendaenLíneaSimple.APIdeTienda>> {
+  BackgroundColor #2e7d32
+  FontColor #ffffff
+  BorderColor #1b5e20
+  shadowing false
+}
+skinparam rectangle<<TiendaenLíneaSimple.AplicaciónWeb>> {
+  BackgroundColor #438dd5
+  FontColor #ffffff
+  BorderColor #2e6295
+  shadowing false
+}
+skinparam database<<TiendaenLíneaSimple.BasedeDatos>> {
+  BackgroundColor #438dd5
+  FontColor #ffffff
+  BorderColor #2e6295
+  shadowing false
+}
+skinparam person<<Cliente>> {
+  BackgroundColor #08427b
+  FontColor #ffffff
+  BorderColor #052e56
+  shadowing false
+}
+skinparam rectangle<<TiendaenLíneaSimple.ControladordeCarrito>> {
+  BackgroundColor #66bb6a
+  FontColor #000000
+  BorderColor #2e7d32
+  shadowing false
+}
+skinparam rectangle<<TiendaenLíneaSimple.ControladordePagos>> {
+  BackgroundColor #66bb6a
+  FontColor #000000
+  BorderColor #2e7d32
+  shadowing false
+}
+skinparam rectangle<<TiendaenLíneaSimple.ControladordePedidos>> {
+  BackgroundColor #66bb6a
+  FontColor #000000
+  BorderColor #2e7d32
+  shadowing false
+}
+skinparam rectangle<<TiendaenLíneaSimple.ControladordeProductos>> {
+  BackgroundColor #66bb6a
+  FontColor #000000
+  BorderColor #2e7d32
+  shadowing false
+}
+skinparam rectangle<<PasareladePago>> {
+  BackgroundColor #999999
+  FontColor #ffffff
+  BorderColor #6b6b6b
+  shadowing false
+}
+skinparam rectangle<<TiendaenLíneaSimple>> {
+  BorderColor #0b4884
+  FontColor #0b4884
+  shadowing false
+}
+
+person "==Cliente\n<size:10>[Person]</size>\n\nUsuario que compra productos en la tienda en línea." <<Cliente>> as Cliente
+rectangle "==Pasarela de Pago\n<size:10>[Software System]</size>\n\nSistema externo para procesar pagos." <<PasareladePago>> as PasareladePago
+
+rectangle "Tienda en Línea Simple\n<size:10>[Software System]</size>" <<TiendaenLíneaSimple>> {
+  rectangle "==Aplicación Web\n<size:10>[Container: React]</size>\n\nInterfaz web para navegar productos y realizar compras." <<TiendaenLíneaSimple.AplicaciónWeb>> as TiendaenLíneaSimple.AplicaciónWeb
+  rectangle "==API de Tienda\n<size:10>[Container: Node.js]</size>\n\nManeja lógica de negocio, carrito y pagos." <<TiendaenLíneaSimple.APIdeTienda>> as TiendaenLíneaSimple.APIdeTienda
+  rectangle "==Controlador de Productos\n<size:10>[Container: Node.js Controller]</size>\n\nGestiona operaciones CRUD de productos." <<TiendaenLíneaSimple.ControladordeProductos>> as TiendaenLíneaSimple.ControladordeProductos
+  rectangle "==Controlador de Carrito\n<size:10>[Container: Node.js Controller]</size>\n\nManeja adición, eliminación y actualización de items en carrito." <<TiendaenLíneaSimple.ControladordeCarrito>> as TiendaenLíneaSimple.ControladordeCarrito
+  rectangle "==Controlador de Pagos\n<size:10>[Container: Node.js Controller]</size>\n\nIntegra con pasarela de pago." <<TiendaenLíneaSimple.ControladordePagos>> as TiendaenLíneaSimple.ControladordePagos
+  rectangle "==Controlador de Pedidos\n<size:10>[Container: Node.js Controller]</size>\n\nProcesa y confirma pedidos." <<TiendaenLíneaSimple.ControladordePedidos>> as TiendaenLíneaSimple.ControladordePedidos
+  database "==Base de Datos\n<size:10>[Container: PostgreSQL]</size>\n\nAlmacena productos, usuarios y pedidos." <<TiendaenLíneaSimple.BasedeDatos>> as TiendaenLíneaSimple.BasedeDatos
+}
+
+Cliente .[#707070,thickness=2].> TiendaenLíneaSimple.AplicaciónWeb : "<color:#707070>Navega y compra productos"
+TiendaenLíneaSimple.AplicaciónWeb .[#707070,thickness=2].> TiendaenLíneaSimple.APIdeTienda : "<color:#707070>Envía solicitudes"
+TiendaenLíneaSimple.APIdeTienda .[#707070,thickness=2].> TiendaenLíneaSimple.ControladordeProductos : "<color:#707070>Gestiona productos"
+TiendaenLíneaSimple.APIdeTienda .[#707070,thickness=2].> TiendaenLíneaSimple.ControladordeCarrito : "<color:#707070>Gestiona carrito"
+TiendaenLíneaSimple.APIdeTienda .[#707070,thickness=2].> TiendaenLíneaSimple.ControladordePagos : "<color:#707070>Procesa pagos"
+TiendaenLíneaSimple.APIdeTienda .[#707070,thickness=2].> TiendaenLíneaSimple.ControladordePedidos : "<color:#707070>Confirma pedidos"
+TiendaenLíneaSimple.ControladordeProductos .[#707070,thickness=2].> TiendaenLíneaSimple.BasedeDatos : "<color:#707070>Lee productos"
+TiendaenLíneaSimple.ControladordeCarrito .[#707070,thickness=2].> TiendaenLíneaSimple.BasedeDatos : "<color:#707070>Lee/escribe carrito"
+TiendaenLíneaSimple.ControladordePagos .[#707070,thickness=2].> PasareladePago : "<color:#707070>Procesa pago"
+TiendaenLíneaSimple.ControladordePagos .[#707070,thickness=2].> TiendaenLíneaSimple.ControladordePedidos : "<color:#707070>Confirma pedido"
+TiendaenLíneaSimple.ControladordePedidos .[#707070,thickness=2].> TiendaenLíneaSimple.BasedeDatos : "<color:#707070>Guarda pedido"
+@enduml

@@ -1,0 +1,132 @@
+@startuml
+set separator none
+title Ride-sharing - Containers
+
+left to right direction
+
+skinparam {
+  arrowFontSize 10
+  defaultTextAlignment center
+  wrapWidth 200
+  maxMessageSize 100
+}
+
+hide stereotype
+
+skinparam rectangle<<Ridesharing.APIdeRidesharing>> {
+  BackgroundColor #438dd5
+  FontColor #ffffff
+  BorderColor #2e6295
+  shadowing false
+}
+skinparam rectangle<<Ridesharing.AceptadordeViajes>> {
+  BackgroundColor #66bb6a
+  FontColor #000000
+  BorderColor #2e7d32
+  shadowing false
+}
+skinparam rectangle<<Ridesharing.AppdeConductor>> {
+  BackgroundColor #2e7d32
+  FontColor #ffffff
+  BorderColor #1b5e20
+  shadowing false
+}
+skinparam rectangle<<Ridesharing.AppdePasajero>> {
+  BackgroundColor #438dd5
+  FontColor #ffffff
+  BorderColor #2e6295
+  shadowing false
+}
+skinparam database<<Ridesharing.BasedeDatos>> {
+  BackgroundColor #438dd5
+  FontColor #ffffff
+  BorderColor #2e6295
+  shadowing false
+}
+skinparam person<<Conductor>> {
+  BackgroundColor #08427b
+  FontColor #ffffff
+  BorderColor #052e56
+  shadowing false
+}
+skinparam rectangle<<Ridesharing.GuíadeNavegación>> {
+  BackgroundColor #66bb6a
+  FontColor #000000
+  BorderColor #2e7d32
+  shadowing false
+}
+skinparam person<<Pasajero>> {
+  BackgroundColor #08427b
+  FontColor #ffffff
+  BorderColor #052e56
+  shadowing false
+}
+skinparam rectangle<<PasareladePago>> {
+  BackgroundColor #999999
+  FontColor #ffffff
+  BorderColor #6b6b6b
+  shadowing false
+}
+skinparam rectangle<<Ridesharing.RastreadordeGanancias>> {
+  BackgroundColor #66bb6a
+  FontColor #000000
+  BorderColor #2e7d32
+  shadowing false
+}
+skinparam rectangle<<Ridesharing.ReceptordeCalificaciones>> {
+  BackgroundColor #66bb6a
+  FontColor #000000
+  BorderColor #2e7d32
+  shadowing false
+}
+skinparam rectangle<<ServiciodeMapas>> {
+  BackgroundColor #999999
+  FontColor #ffffff
+  BorderColor #6b6b6b
+  shadowing false
+}
+skinparam rectangle<<ServiciodeNotificaciones>> {
+  BackgroundColor #999999
+  FontColor #ffffff
+  BorderColor #6b6b6b
+  shadowing false
+}
+skinparam rectangle<<Ridesharing>> {
+  BorderColor #0b4884
+  FontColor #0b4884
+  shadowing false
+}
+
+rectangle "==Pasarela de Pago\n<size:10>[Software System]</size>\n\nSistema para procesar pagos de viajes." <<PasareladePago>> as PasareladePago
+rectangle "==Servicio de Mapas\n<size:10>[Software System]</size>\n\nSistema para navegación y ubicación GPS." <<ServiciodeMapas>> as ServiciodeMapas
+rectangle "==Servicio de Notificaciones\n<size:10>[Software System]</size>\n\nSistema para notificaciones push de viajes." <<ServiciodeNotificaciones>> as ServiciodeNotificaciones
+person "==Pasajero\n<size:10>[Person]</size>\n\nUsuario que solicita viajes." <<Pasajero>> as Pasajero
+person "==Conductor\n<size:10>[Person]</size>\n\nUsuario que ofrece servicios de transporte." <<Conductor>> as Conductor
+
+rectangle "Ride-sharing\n<size:10>[Software System]</size>" <<Ridesharing>> {
+  rectangle "==API de Ride-sharing\n<size:10>[Container: Node.js]</size>\n\nManeja solicitudes, matching y pagos." <<Ridesharing.APIdeRidesharing>> as Ridesharing.APIdeRidesharing
+  database "==Base de Datos\n<size:10>[Container: PostgreSQL]</size>\n\nAlmacena usuarios, viajes y transacciones." <<Ridesharing.BasedeDatos>> as Ridesharing.BasedeDatos
+  rectangle "==App de Pasajero\n<size:10>[Container: React Native]</size>\n\nInterfaz móvil para solicitar viajes." <<Ridesharing.AppdePasajero>> as Ridesharing.AppdePasajero
+  rectangle "==App de Conductor\n<size:10>[Container: React Native]</size>\n\nInterfaz móvil para conductores." <<Ridesharing.AppdeConductor>> as Ridesharing.AppdeConductor
+  rectangle "==Aceptador de Viajes\n<size:10>[Container: React Native Component]</size>\n\nPermite aceptar o rechazar solicitudes." <<Ridesharing.AceptadordeViajes>> as Ridesharing.AceptadordeViajes
+  rectangle "==Guía de Navegación\n<size:10>[Container: React Native Component]</size>\n\nMuestra ruta al pasajero." <<Ridesharing.GuíadeNavegación>> as Ridesharing.GuíadeNavegación
+  rectangle "==Rastreador de Ganancias\n<size:10>[Container: React Native Component]</size>\n\nMuestra ingresos del día." <<Ridesharing.RastreadordeGanancias>> as Ridesharing.RastreadordeGanancias
+  rectangle "==Receptor de Calificaciones\n<size:10>[Container: React Native Component]</size>\n\nMuestra calificaciones de pasajeros." <<Ridesharing.ReceptordeCalificaciones>> as Ridesharing.ReceptordeCalificaciones
+}
+
+Pasajero .[#707070,thickness=2].> Ridesharing.AppdePasajero : "<color:#707070>Solicita viaje"
+Conductor .[#707070,thickness=2].> Ridesharing.AppdeConductor : "<color:#707070>Acepta viajes"
+Ridesharing.AppdeConductor .[#707070,thickness=2].> Ridesharing.AceptadordeViajes : "<color:#707070>Acepta viaje"
+Ridesharing.AppdeConductor .[#707070,thickness=2].> Ridesharing.GuíadeNavegación : "<color:#707070>Navega"
+Ridesharing.AppdeConductor .[#707070,thickness=2].> Ridesharing.RastreadordeGanancias : "<color:#707070>Ve ganancias"
+Ridesharing.AppdeConductor .[#707070,thickness=2].> Ridesharing.ReceptordeCalificaciones : "<color:#707070>Ve calificaciones"
+Ridesharing.AceptadordeViajes .[#707070,thickness=2].> Ridesharing.APIdeRidesharing : "<color:#707070>Acepta solicitud"
+Ridesharing.GuíadeNavegación .[#707070,thickness=2].> Ridesharing.APIdeRidesharing : "<color:#707070>Obtiene ruta"
+Ridesharing.RastreadordeGanancias .[#707070,thickness=2].> Ridesharing.APIdeRidesharing : "<color:#707070>Consulta ganancias"
+Ridesharing.ReceptordeCalificaciones .[#707070,thickness=2].> Ridesharing.APIdeRidesharing : "<color:#707070>Ve calificaciones"
+Ridesharing.AppdePasajero .[#707070,thickness=2].> Ridesharing.APIdeRidesharing : "<color:#707070>Envía solicitudes"
+Ridesharing.APIdeRidesharing .[#707070,thickness=2].> Ridesharing.BasedeDatos : "<color:#707070>Lee/escribe datos"
+Ridesharing.APIdeRidesharing .[#707070,thickness=2].> PasareladePago : "<color:#707070>Procesa pagos"
+Ridesharing.APIdeRidesharing .[#707070,thickness=2].> ServiciodeMapas : "<color:#707070>Calcula rutas"
+Ridesharing.APIdeRidesharing .[#707070,thickness=2].> ServiciodeNotificaciones : "<color:#707070>Envía notificaciones"
+@enduml

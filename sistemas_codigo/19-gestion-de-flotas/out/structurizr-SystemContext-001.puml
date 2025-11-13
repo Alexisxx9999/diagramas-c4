@@ -1,0 +1,57 @@
+@startuml
+set separator none
+title Gestión de flotas - System Context
+
+left to right direction
+
+skinparam {
+  arrowFontSize 10
+  defaultTextAlignment center
+  wrapWidth 200
+  maxMessageSize 100
+}
+
+hide stereotype
+
+skinparam rectangle<<Gestióndeflotas>> {
+  BackgroundColor #1168bd
+  FontColor #ffffff
+  BorderColor #0b4884
+  shadowing false
+}
+skinparam rectangle<<ServicioGPS>> {
+  BackgroundColor #999999
+  FontColor #ffffff
+  BorderColor #6b6b6b
+  shadowing false
+}
+skinparam rectangle<<ServiciodeMapas>> {
+  BackgroundColor #999999
+  FontColor #ffffff
+  BorderColor #6b6b6b
+  shadowing false
+}
+skinparam rectangle<<SistemadeMantenimiento>> {
+  BackgroundColor #999999
+  FontColor #ffffff
+  BorderColor #6b6b6b
+  shadowing false
+}
+skinparam person<<Usuario>> {
+  BackgroundColor #08427b
+  FontColor #ffffff
+  BorderColor #052e56
+  shadowing false
+}
+
+person "==Usuario\n<size:10>[Person]</size>\n\nUsuario que administra o opera vehículos en la flota." <<Usuario>> as Usuario
+rectangle "==Gestión de flotas\n<size:10>[Software System]</size>\n\nSoftware empresarial que rastrea vehículos, rutas y mantenimiento mediante GPS." <<Gestióndeflotas>> as Gestióndeflotas
+rectangle "==Servicio GPS\n<size:10>[Software System]</size>\n\nSistema para rastreo en tiempo real de vehículos." <<ServicioGPS>> as ServicioGPS
+rectangle "==Servicio de Mapas\n<size:10>[Software System]</size>\n\nSistema para planificación de rutas." <<ServiciodeMapas>> as ServiciodeMapas
+rectangle "==Sistema de Mantenimiento\n<size:10>[Software System]</size>\n\nPlataforma externa para gestión de reparaciones." <<SistemadeMantenimiento>> as SistemadeMantenimiento
+
+Usuario .[#707070,thickness=2].> Gestióndeflotas : "<color:#707070>Administra u opera flota"
+Gestióndeflotas .[#707070,thickness=2].> ServicioGPS : "<color:#707070>Rastrea vehículos"
+Gestióndeflotas .[#707070,thickness=2].> ServiciodeMapas : "<color:#707070>Planifica rutas"
+Gestióndeflotas .[#707070,thickness=2].> SistemadeMantenimiento : "<color:#707070>Programa mantenimiento"
+@enduml

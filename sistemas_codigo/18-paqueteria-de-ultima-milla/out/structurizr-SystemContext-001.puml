@@ -1,0 +1,57 @@
+@startuml
+set separator none
+title Paquetería de última milla - System Context
+
+left to right direction
+
+skinparam {
+  arrowFontSize 10
+  defaultTextAlignment center
+  wrapWidth 200
+  maxMessageSize 100
+}
+
+hide stereotype
+
+skinparam rectangle<<Paqueteríadeúltimamilla>> {
+  BackgroundColor #1168bd
+  FontColor #ffffff
+  BorderColor #0b4884
+  shadowing false
+}
+skinparam rectangle<<PlataformaLogística>> {
+  BackgroundColor #999999
+  FontColor #ffffff
+  BorderColor #6b6b6b
+  shadowing false
+}
+skinparam rectangle<<ServiciodeMapas>> {
+  BackgroundColor #999999
+  FontColor #ffffff
+  BorderColor #6b6b6b
+  shadowing false
+}
+skinparam rectangle<<ServiciodeNotificaciones>> {
+  BackgroundColor #999999
+  FontColor #ffffff
+  BorderColor #6b6b6b
+  shadowing false
+}
+skinparam person<<Usuario>> {
+  BackgroundColor #08427b
+  FontColor #ffffff
+  BorderColor #052e56
+  shadowing false
+}
+
+person "==Usuario\n<size:10>[Person]</size>\n\nUsuario que envía, recibe o entrega paquetes." <<Usuario>> as Usuario
+rectangle "==Paquetería de última milla\n<size:10>[Software System]</size>\n\nSistema de seguimiento y entrega de paquetes desde el centro de distribución al cliente final." <<Paqueteríadeúltimamilla>> as Paqueteríadeúltimamilla
+rectangle "==Servicio de Mapas\n<size:10>[Software System]</size>\n\nSistema para navegación y optimización de rutas." <<ServiciodeMapas>> as ServiciodeMapas
+rectangle "==Servicio de Notificaciones\n<size:10>[Software System]</size>\n\nSistema para actualizaciones de entrega." <<ServiciodeNotificaciones>> as ServiciodeNotificaciones
+rectangle "==Plataforma Logística\n<size:10>[Software System]</size>\n\nSistema externo para gestión de inventario y envíos." <<PlataformaLogística>> as PlataformaLogística
+
+Usuario .[#707070,thickness=2].> Paqueteríadeúltimamilla : "<color:#707070>Envía, recibe o entrega paquetes"
+Paqueteríadeúltimamilla .[#707070,thickness=2].> ServiciodeMapas : "<color:#707070>Optimiza rutas"
+Paqueteríadeúltimamilla .[#707070,thickness=2].> ServiciodeNotificaciones : "<color:#707070>Envía actualizaciones"
+Paqueteríadeúltimamilla .[#707070,thickness=2].> PlataformaLogística : "<color:#707070>Coordina envíos"
+@enduml

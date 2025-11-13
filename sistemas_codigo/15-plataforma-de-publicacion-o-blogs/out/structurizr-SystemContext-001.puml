@@ -1,0 +1,57 @@
+@startuml
+set separator none
+title Plataforma de Publicación o Blogs - System Context
+
+left to right direction
+
+skinparam {
+  arrowFontSize 10
+  defaultTextAlignment center
+  wrapWidth 200
+  maxMessageSize 100
+}
+
+hide stereotype
+
+skinparam rectangle<<AlmacenamientoMultimedia>> {
+  BackgroundColor #999999
+  FontColor #ffffff
+  BorderColor #6b6b6b
+  shadowing false
+}
+skinparam rectangle<<PlataformadePublicaciónoBlogs>> {
+  BackgroundColor #1168bd
+  FontColor #ffffff
+  BorderColor #0b4884
+  shadowing false
+}
+skinparam rectangle<<ServiciodeAnalytics>> {
+  BackgroundColor #999999
+  FontColor #ffffff
+  BorderColor #6b6b6b
+  shadowing false
+}
+skinparam rectangle<<ServiciodeEmail>> {
+  BackgroundColor #999999
+  FontColor #ffffff
+  BorderColor #6b6b6b
+  shadowing false
+}
+skinparam person<<Usuario>> {
+  BackgroundColor #08427b
+  FontColor #ffffff
+  BorderColor #052e56
+  shadowing false
+}
+
+person "==Usuario\n<size:10>[Person]</size>\n\nUsuario que publica artículos o lee y comenta contenido." <<Usuario>> as Usuario
+rectangle "==Plataforma de Publicación o Blogs\n<size:10>[Software System]</size>\n\nEspacio donde autores publican artículos y los lectores se suscriben o comentan." <<PlataformadePublicaciónoBlogs>> as PlataformadePublicaciónoBlogs
+rectangle "==Servicio de Email\n<size:10>[Software System]</size>\n\nSistema para newsletters y notificaciones." <<ServiciodeEmail>> as ServiciodeEmail
+rectangle "==Almacenamiento Multimedia\n<size:10>[Software System]</size>\n\nServicio para guardar imágenes y archivos." <<AlmacenamientoMultimedia>> as AlmacenamientoMultimedia
+rectangle "==Servicio de Analytics\n<size:10>[Software System]</size>\n\nSistema para métricas de lectura y engagement." <<ServiciodeAnalytics>> as ServiciodeAnalytics
+
+Usuario .[#707070,thickness=2].> PlataformadePublicaciónoBlogs : "<color:#707070>Publica, lee y comenta artículos"
+PlataformadePublicaciónoBlogs .[#707070,thickness=2].> ServiciodeEmail : "<color:#707070>Envía newsletters"
+PlataformadePublicaciónoBlogs .[#707070,thickness=2].> AlmacenamientoMultimedia : "<color:#707070>Almacena multimedia"
+PlataformadePublicaciónoBlogs .[#707070,thickness=2].> ServiciodeAnalytics : "<color:#707070>Recopila métricas"
+@enduml

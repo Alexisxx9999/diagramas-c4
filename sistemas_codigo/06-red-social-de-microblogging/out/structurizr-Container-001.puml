@@ -1,0 +1,143 @@
+@startuml
+set separator none
+title Red Social de Microblogging - Containers
+
+left to right direction
+
+skinparam {
+  arrowFontSize 10
+  defaultTextAlignment center
+  wrapWidth 200
+  maxMessageSize 100
+}
+
+hide stereotype
+
+skinparam rectangle<<RedSocialdeMicroblogging.APIdelaRedSocial>> {
+  BackgroundColor #438dd5
+  FontColor #ffffff
+  BorderColor #2e6295
+  shadowing false
+}
+skinparam rectangle<<AlmacenamientoMultimedia>> {
+  BackgroundColor #999999
+  FontColor #ffffff
+  BorderColor #6b6b6b
+  shadowing false
+}
+skinparam rectangle<<RedSocialdeMicroblogging.AplicaciónMóvil>> {
+  BackgroundColor #2e7d32
+  FontColor #ffffff
+  BorderColor #1b5e20
+  shadowing false
+}
+skinparam rectangle<<RedSocialdeMicroblogging.AplicaciónWeb>> {
+  BackgroundColor #438dd5
+  FontColor #ffffff
+  BorderColor #2e6295
+  shadowing false
+}
+skinparam database<<RedSocialdeMicroblogging.BasedeDatos>> {
+  BackgroundColor #438dd5
+  FontColor #ffffff
+  BorderColor #2e6295
+  shadowing false
+}
+skinparam rectangle<<RedSocialdeMicroblogging.CompositordePosts>> {
+  BackgroundColor #66bb6a
+  FontColor #000000
+  BorderColor #2e7d32
+  shadowing false
+}
+skinparam rectangle<<RedSocialdeMicroblogging.FeeddeTimeline>> {
+  BackgroundColor #66bb6a
+  FontColor #000000
+  BorderColor #2e7d32
+  shadowing false
+}
+skinparam rectangle<<RedSocialdeMicroblogging.GestordeCámara>> {
+  BackgroundColor #66bb6a
+  FontColor #000000
+  BorderColor #2e7d32
+  shadowing false
+}
+skinparam rectangle<<RedSocialdeMicroblogging.InterfazdeBúsqueda>> {
+  BackgroundColor #66bb6a
+  FontColor #000000
+  BorderColor #2e7d32
+  shadowing false
+}
+skinparam rectangle<<RedSocialdeMicroblogging.PaneldeNotificaciones>> {
+  BackgroundColor #66bb6a
+  FontColor #000000
+  BorderColor #2e7d32
+  shadowing false
+}
+skinparam rectangle<<ServiciodeNotificaciones>> {
+  BackgroundColor #999999
+  FontColor #ffffff
+  BorderColor #6b6b6b
+  shadowing false
+}
+skinparam rectangle<<RedSocialdeMicroblogging.SincronizaciónOffline>> {
+  BackgroundColor #66bb6a
+  FontColor #000000
+  BorderColor #2e7d32
+  shadowing false
+}
+skinparam rectangle<<SistemadeCache>> {
+  BackgroundColor #999999
+  FontColor #ffffff
+  BorderColor #6b6b6b
+  shadowing false
+}
+skinparam person<<Usuario>> {
+  BackgroundColor #08427b
+  FontColor #ffffff
+  BorderColor #052e56
+  shadowing false
+}
+skinparam rectangle<<RedSocialdeMicroblogging>> {
+  BorderColor #0b4884
+  FontColor #0b4884
+  shadowing false
+}
+
+rectangle "==Sistema de Cache\n<size:10>[Software System]</size>\n\nAlmacena datos temporales para rendimiento." <<SistemadeCache>> as SistemadeCache
+rectangle "==Servicio de Notificaciones\n<size:10>[Software System]</size>\n\nSistema para enviar notificaciones push y email." <<ServiciodeNotificaciones>> as ServiciodeNotificaciones
+rectangle "==Almacenamiento Multimedia\n<size:10>[Software System]</size>\n\nServicio para guardar imágenes y videos adjuntos." <<AlmacenamientoMultimedia>> as AlmacenamientoMultimedia
+person "==Usuario\n<size:10>[Person]</size>\n\nUsuario que publica mensajes cortos, sigue a otros y reacciona a contenidos." <<Usuario>> as Usuario
+
+rectangle "Red Social de Microblogging\n<size:10>[Software System]</size>" <<RedSocialdeMicroblogging>> {
+  rectangle "==Sincronización Offline\n<size:10>[Container: React Native Component]</size>\n\nGuarda posts para publicar cuando haya conexión." <<RedSocialdeMicroblogging.SincronizaciónOffline>> as RedSocialdeMicroblogging.SincronizaciónOffline
+  rectangle "==API de la Red Social\n<size:10>[Container: Node.js]</size>\n\nManeja publicaciones, seguidores y reacciones." <<RedSocialdeMicroblogging.APIdelaRedSocial>> as RedSocialdeMicroblogging.APIdelaRedSocial
+  database "==Base de Datos\n<size:10>[Container: PostgreSQL]</size>\n\nAlmacena usuarios, posts y relaciones." <<RedSocialdeMicroblogging.BasedeDatos>> as RedSocialdeMicroblogging.BasedeDatos
+  rectangle "==Aplicación Web\n<size:10>[Container: React]</size>\n\nInterfaz web para publicar y consumir contenido." <<RedSocialdeMicroblogging.AplicaciónWeb>> as RedSocialdeMicroblogging.AplicaciónWeb
+  rectangle "==Aplicación Móvil\n<size:10>[Container: React Native]</size>\n\nApp móvil para acceso rápido." <<RedSocialdeMicroblogging.AplicaciónMóvil>> as RedSocialdeMicroblogging.AplicaciónMóvil
+  rectangle "==Compositor de Posts\n<size:10>[Container: React Native Component]</size>\n\nPermite crear y editar publicaciones desde móvil." <<RedSocialdeMicroblogging.CompositordePosts>> as RedSocialdeMicroblogging.CompositordePosts
+  rectangle "==Feed de Timeline\n<size:10>[Container: React Native Component]</size>\n\nMuestra posts de usuarios seguidos en móvil." <<RedSocialdeMicroblogging.FeeddeTimeline>> as RedSocialdeMicroblogging.FeeddeTimeline
+  rectangle "==Interfaz de Búsqueda\n<size:10>[Container: React Native Component]</size>\n\nBusca usuarios, hashtags y posts desde móvil." <<RedSocialdeMicroblogging.InterfazdeBúsqueda>> as RedSocialdeMicroblogging.InterfazdeBúsqueda
+  rectangle "==Panel de Notificaciones\n<size:10>[Container: React Native Component]</size>\n\nMuestra alertas de interacciones en móvil." <<RedSocialdeMicroblogging.PaneldeNotificaciones>> as RedSocialdeMicroblogging.PaneldeNotificaciones
+  rectangle "==Gestor de Cámara\n<size:10>[Container: React Native Component]</size>\n\nCaptura fotos y videos para posts." <<RedSocialdeMicroblogging.GestordeCámara>> as RedSocialdeMicroblogging.GestordeCámara
+}
+
+Usuario .[#707070,thickness=2].> RedSocialdeMicroblogging.AplicaciónWeb : "<color:#707070>Publica y consume contenido"
+Usuario .[#707070,thickness=2].> RedSocialdeMicroblogging.AplicaciónMóvil : "<color:#707070>Publica y consume contenido"
+RedSocialdeMicroblogging.AplicaciónWeb .[#707070,thickness=2].> RedSocialdeMicroblogging.APIdelaRedSocial : "<color:#707070>Envía solicitudes"
+RedSocialdeMicroblogging.AplicaciónMóvil .[#707070,thickness=2].> RedSocialdeMicroblogging.CompositordePosts : "<color:#707070>Crea posts"
+RedSocialdeMicroblogging.AplicaciónMóvil .[#707070,thickness=2].> RedSocialdeMicroblogging.FeeddeTimeline : "<color:#707070>Ve timeline"
+RedSocialdeMicroblogging.AplicaciónMóvil .[#707070,thickness=2].> RedSocialdeMicroblogging.InterfazdeBúsqueda : "<color:#707070>Busca contenido"
+RedSocialdeMicroblogging.AplicaciónMóvil .[#707070,thickness=2].> RedSocialdeMicroblogging.PaneldeNotificaciones : "<color:#707070>Ve notificaciones"
+RedSocialdeMicroblogging.AplicaciónMóvil .[#707070,thickness=2].> RedSocialdeMicroblogging.GestordeCámara : "<color:#707070>Captura multimedia"
+RedSocialdeMicroblogging.AplicaciónMóvil .[#707070,thickness=2].> RedSocialdeMicroblogging.SincronizaciónOffline : "<color:#707070>Sincroniza offline"
+RedSocialdeMicroblogging.CompositordePosts .[#707070,thickness=2].> RedSocialdeMicroblogging.APIdelaRedSocial : "<color:#707070>Publica posts"
+RedSocialdeMicroblogging.FeeddeTimeline .[#707070,thickness=2].> RedSocialdeMicroblogging.APIdelaRedSocial : "<color:#707070>Carga posts"
+RedSocialdeMicroblogging.InterfazdeBúsqueda .[#707070,thickness=2].> RedSocialdeMicroblogging.APIdelaRedSocial : "<color:#707070>Busca datos"
+RedSocialdeMicroblogging.PaneldeNotificaciones .[#707070,thickness=2].> RedSocialdeMicroblogging.APIdelaRedSocial : "<color:#707070>Carga notificaciones"
+RedSocialdeMicroblogging.GestordeCámara .[#707070,thickness=2].> RedSocialdeMicroblogging.APIdelaRedSocial : "<color:#707070>Sube multimedia"
+RedSocialdeMicroblogging.SincronizaciónOffline .[#707070,thickness=2].> RedSocialdeMicroblogging.APIdelaRedSocial : "<color:#707070>Sincroniza datos"
+RedSocialdeMicroblogging.APIdelaRedSocial .[#707070,thickness=2].> RedSocialdeMicroblogging.BasedeDatos : "<color:#707070>Lee/escribe datos"
+RedSocialdeMicroblogging.APIdelaRedSocial .[#707070,thickness=2].> SistemadeCache : "<color:#707070>Cache de datos"
+RedSocialdeMicroblogging.APIdelaRedSocial .[#707070,thickness=2].> ServiciodeNotificaciones : "<color:#707070>Envía notificaciones"
+RedSocialdeMicroblogging.APIdelaRedSocial .[#707070,thickness=2].> AlmacenamientoMultimedia : "<color:#707070>Almacena multimedia"
+@enduml

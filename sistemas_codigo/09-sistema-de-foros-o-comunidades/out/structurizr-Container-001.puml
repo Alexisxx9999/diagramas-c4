@@ -1,0 +1,134 @@
+@startuml
+set separator none
+title Sistema de Foros o Comunidades - Containers
+
+left to right direction
+
+skinparam {
+  arrowFontSize 10
+  defaultTextAlignment center
+  wrapWidth 200
+  maxMessageSize 100
+}
+
+hide stereotype
+
+skinparam rectangle<<SistemadeForosoComunidades.APIdeForos>> {
+  BackgroundColor #438dd5
+  FontColor #ffffff
+  BorderColor #2e6295
+  shadowing false
+}
+skinparam rectangle<<AlmacenamientoMultimedia>> {
+  BackgroundColor #999999
+  FontColor #ffffff
+  BorderColor #6b6b6b
+  shadowing false
+}
+skinparam rectangle<<SistemadeForosoComunidades.AplicaciónMóvil>> {
+  BackgroundColor #2e7d32
+  FontColor #ffffff
+  BorderColor #1b5e20
+  shadowing false
+}
+skinparam rectangle<<SistemadeForosoComunidades.AplicaciónWeb>> {
+  BackgroundColor #438dd5
+  FontColor #ffffff
+  BorderColor #2e6295
+  shadowing false
+}
+skinparam database<<SistemadeForosoComunidades.BasedeDatos>> {
+  BackgroundColor #438dd5
+  FontColor #ffffff
+  BorderColor #2e6295
+  shadowing false
+}
+skinparam rectangle<<SistemadeForosoComunidades.CompositorRápidodePosts>> {
+  BackgroundColor #66bb6a
+  FontColor #000000
+  BorderColor #2e7d32
+  shadowing false
+}
+skinparam rectangle<<SistemadeForosoComunidades.DiscusiónconHilos>> {
+  BackgroundColor #66bb6a
+  FontColor #000000
+  BorderColor #2e7d32
+  shadowing false
+}
+skinparam rectangle<<SistemadeForosoComunidades.FeeddeComunidad>> {
+  BackgroundColor #66bb6a
+  FontColor #000000
+  BorderColor #2e7d32
+  shadowing false
+}
+skinparam rectangle<<HerramientasdeModeración>> {
+  BackgroundColor #999999
+  FontColor #ffffff
+  BorderColor #6b6b6b
+  shadowing false
+}
+skinparam rectangle<<SistemadeForosoComunidades.LectorOffline>> {
+  BackgroundColor #66bb6a
+  FontColor #000000
+  BorderColor #2e7d32
+  shadowing false
+}
+skinparam rectangle<<MotordeBúsqueda>> {
+  BackgroundColor #999999
+  FontColor #ffffff
+  BorderColor #6b6b6b
+  shadowing false
+}
+skinparam rectangle<<ServiciodeEmail>> {
+  BackgroundColor #999999
+  FontColor #ffffff
+  BorderColor #6b6b6b
+  shadowing false
+}
+skinparam person<<Usuario>> {
+  BackgroundColor #08427b
+  FontColor #ffffff
+  BorderColor #052e56
+  shadowing false
+}
+skinparam rectangle<<SistemadeForosoComunidades>> {
+  BorderColor #0b4884
+  FontColor #0b4884
+  shadowing false
+}
+
+rectangle "==Servicio de Email\n<size:10>[Software System]</size>\n\nSistema para notificaciones de respuestas y menciones." <<ServiciodeEmail>> as ServiciodeEmail
+rectangle "==Almacenamiento Multimedia\n<size:10>[Software System]</size>\n\nServicio para guardar imágenes y archivos adjuntos." <<AlmacenamientoMultimedia>> as AlmacenamientoMultimedia
+rectangle "==Motor de Búsqueda\n<size:10>[Software System]</size>\n\nServicio para indexación y búsqueda de contenido." <<MotordeBúsqueda>> as MotordeBúsqueda
+rectangle "==Herramientas de Moderación\n<size:10>[Software System]</size>\n\nServicio para gestión de reglas y moderadores." <<HerramientasdeModeración>> as HerramientasdeModeración
+person "==Usuario\n<size:10>[Person]</size>\n\nUsuario que participa en grupos temáticos con publicaciones, comentarios y moderación." <<Usuario>> as Usuario
+
+rectangle "Sistema de Foros o Comunidades\n<size:10>[Software System]</size>" <<SistemadeForosoComunidades>> {
+  database "==Base de Datos\n<size:10>[Container: PostgreSQL]</size>\n\nAlmacena posts, usuarios y comunidades." <<SistemadeForosoComunidades.BasedeDatos>> as SistemadeForosoComunidades.BasedeDatos
+  rectangle "==Aplicación Web\n<size:10>[Container: React]</size>\n\nInterfaz web para foros y comunidades." <<SistemadeForosoComunidades.AplicaciónWeb>> as SistemadeForosoComunidades.AplicaciónWeb
+  rectangle "==Aplicación Móvil\n<size:10>[Container: React Native]</size>\n\nApp móvil para participación." <<SistemadeForosoComunidades.AplicaciónMóvil>> as SistemadeForosoComunidades.AplicaciónMóvil
+  rectangle "==Compositor Rápido de Posts\n<size:10>[Container: React Native Component]</size>\n\nCrea posts rápidamente desde móvil." <<SistemadeForosoComunidades.CompositorRápidodePosts>> as SistemadeForosoComunidades.CompositorRápidodePosts
+  rectangle "==Discusión con Hilos\n<size:10>[Container: React Native Component]</size>\n\nMuestra conversaciones anidadas." <<SistemadeForosoComunidades.DiscusiónconHilos>> as SistemadeForosoComunidades.DiscusiónconHilos
+  rectangle "==Feed de Comunidad\n<size:10>[Container: React Native Component]</size>\n\nMuestra actividad reciente de comunidades." <<SistemadeForosoComunidades.FeeddeComunidad>> as SistemadeForosoComunidades.FeeddeComunidad
+  rectangle "==Lector Offline\n<size:10>[Container: React Native Component]</size>\n\nGuarda posts para leer sin conexión." <<SistemadeForosoComunidades.LectorOffline>> as SistemadeForosoComunidades.LectorOffline
+  rectangle "==API de Foros\n<size:10>[Container: Node.js]</size>\n\nManeja publicaciones, comentarios y moderación." <<SistemadeForosoComunidades.APIdeForos>> as SistemadeForosoComunidades.APIdeForos
+}
+
+Usuario .[#707070,thickness=2].> SistemadeForosoComunidades.AplicaciónWeb : "<color:#707070>Participa en foros"
+Usuario .[#707070,thickness=2].> SistemadeForosoComunidades.AplicaciónMóvil : "<color:#707070>Acceso móvil"
+SistemadeForosoComunidades.AplicaciónMóvil .[#707070,thickness=2].> SistemadeForosoComunidades.CompositorRápidodePosts : "<color:#707070>Crea posts"
+SistemadeForosoComunidades.AplicaciónMóvil .[#707070,thickness=2].> SistemadeForosoComunidades.DiscusiónconHilos : "<color:#707070>Lee hilos"
+SistemadeForosoComunidades.AplicaciónMóvil .[#707070,thickness=2].> SistemadeForosoComunidades.FeeddeComunidad : "<color:#707070>Ve actividad"
+SistemadeForosoComunidades.AplicaciónMóvil .[#707070,thickness=2].> SistemadeForosoComunidades.LectorOffline : "<color:#707070>Lee offline"
+SistemadeForosoComunidades.AplicaciónMóvil .[#707070,thickness=2].> SistemadeForosoComunidades.APIdeForos : "<color:#707070>Envía solicitudes"
+SistemadeForosoComunidades.CompositorRápidodePosts .[#707070,thickness=2].> SistemadeForosoComunidades.APIdeForos : "<color:#707070>Publica posts"
+SistemadeForosoComunidades.DiscusiónconHilos .[#707070,thickness=2].> SistemadeForosoComunidades.APIdeForos : "<color:#707070>Carga comentarios"
+SistemadeForosoComunidades.FeeddeComunidad .[#707070,thickness=2].> SistemadeForosoComunidades.APIdeForos : "<color:#707070>Carga actividad"
+SistemadeForosoComunidades.LectorOffline .[#707070,thickness=2].> SistemadeForosoComunidades.APIdeForos : "<color:#707070>Sincroniza contenido"
+SistemadeForosoComunidades.AplicaciónWeb .[#707070,thickness=2].> SistemadeForosoComunidades.APIdeForos : "<color:#707070>Envía solicitudes"
+SistemadeForosoComunidades.APIdeForos .[#707070,thickness=2].> SistemadeForosoComunidades.BasedeDatos : "<color:#707070>Lee/escribe datos"
+SistemadeForosoComunidades.APIdeForos .[#707070,thickness=2].> ServiciodeEmail : "<color:#707070>Envía notificaciones"
+SistemadeForosoComunidades.APIdeForos .[#707070,thickness=2].> AlmacenamientoMultimedia : "<color:#707070>Almacena archivos"
+SistemadeForosoComunidades.APIdeForos .[#707070,thickness=2].> MotordeBúsqueda : "<color:#707070>Busca contenido"
+SistemadeForosoComunidades.APIdeForos .[#707070,thickness=2].> HerramientasdeModeración : "<color:#707070>Aplica moderación"
+@enduml

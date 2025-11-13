@@ -1,0 +1,72 @@
+@startuml
+set separator none
+title Marketplace - Portal de Vendedor - Components
+
+left to right direction
+
+skinparam {
+  arrowFontSize 10
+  defaultTextAlignment center
+  wrapWidth 200
+  maxMessageSize 100
+}
+
+hide stereotype
+
+skinparam rectangle<<Marketplace.APIdelMarketplace>> {
+  BackgroundColor #438dd5
+  FontColor #ffffff
+  BorderColor #2e6295
+  shadowing false
+}
+skinparam rectangle<<Marketplace.AplicaciónWeb>> {
+  BackgroundColor #438dd5
+  FontColor #ffffff
+  BorderColor #2e6295
+  shadowing false
+}
+skinparam person<<Comprador>> {
+  BackgroundColor #08427b
+  FontColor #ffffff
+  BorderColor #052e56
+  shadowing false
+}
+skinparam rectangle<<MotordeBúsqueda>> {
+  BackgroundColor #999999
+  FontColor #ffffff
+  BorderColor #6b6b6b
+  shadowing false
+}
+skinparam rectangle<<PasareladePago>> {
+  BackgroundColor #999999
+  FontColor #ffffff
+  BorderColor #6b6b6b
+  shadowing false
+}
+skinparam rectangle<<ServiciodeEnvío>> {
+  BackgroundColor #999999
+  FontColor #ffffff
+  BorderColor #6b6b6b
+  shadowing false
+}
+skinparam person<<Vendedor>> {
+  BackgroundColor #08427b
+  FontColor #ffffff
+  BorderColor #052e56
+  shadowing false
+}
+
+rectangle "==API del Marketplace\n<size:10>[Container: Node.js]</size>\n\nManeja lógica de negocio, productos y transacciones." <<Marketplace.APIdelMarketplace>> as Marketplace.APIdelMarketplace
+person "==Comprador\n<size:10>[Person]</size>\n\nUsuario que busca y compra productos en el marketplace." <<Comprador>> as Comprador
+person "==Vendedor\n<size:10>[Person]</size>\n\nUsuario que ofrece productos para venta en el marketplace." <<Vendedor>> as Vendedor
+rectangle "==Motor de Búsqueda\n<size:10>[Software System]</size>\n\nIndexa y busca productos eficientemente." <<MotordeBúsqueda>> as MotordeBúsqueda
+rectangle "==Pasarela de Pago\n<size:10>[Software System]</size>\n\nSistema externo para procesar pagos." <<PasareladePago>> as PasareladePago
+rectangle "==Aplicación Web\n<size:10>[Container: React]</size>\n\nInterfaz web para compradores y vendedores." <<Marketplace.AplicaciónWeb>> as Marketplace.AplicaciónWeb
+rectangle "==Servicio de Envío\n<size:10>[Software System]</size>\n\nSistema externo para gestionar entregas." <<ServiciodeEnvío>> as ServiciodeEnvío
+
+Comprador .[#707070,thickness=2].> Marketplace.AplicaciónWeb : "<color:#707070>Busca y compra productos"
+Marketplace.AplicaciónWeb .[#707070,thickness=2].> Marketplace.APIdelMarketplace : "<color:#707070>Solicitudes"
+Marketplace.APIdelMarketplace .[#707070,thickness=2].> MotordeBúsqueda : "<color:#707070>Indexa productos"
+Marketplace.APIdelMarketplace .[#707070,thickness=2].> PasareladePago : "<color:#707070>Procesa pagos"
+Marketplace.APIdelMarketplace .[#707070,thickness=2].> ServiciodeEnvío : "<color:#707070>Coordina envíos"
+@enduml

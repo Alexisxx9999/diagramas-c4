@@ -1,0 +1,182 @@
+# Explicación: Modelado C4 en Structurizr DSL
+
+## Contexto del Problema
+
+Al trabajar con el modelo C4 en Structurizr, surgieron dos desafíos principales relacionados con la visualización de diagramas de componentes (Nivel C3):
+
+1. **Doble agrupación visual no deseada**: Aparecían dos rectángulos contenedores anidados
+2. **Pérdida de contexto**: Al hacer zoom en un componente, se perdía la visibilidad de elementos externos importantes
+
+---
+
+## 1. Problema de los Dos Rectángulos Contenedores
+
+### ¿Por qué ocurría?
+
+En una vista de componentes (C3), Structurizr automáticamente dibuja:
+- **Rectángulo externo**: El Software System que contiene todo
+- **Rectángulo interno**: El Container específico cuyos componentes estamos visualizando
+
+Esto es el comportamiento estándar del modelo C4, pero puede resultar visualmente redundante cuando no necesitamos esa jerarquía.
+
+### Intentos de solución que NO funcionaron
+
+**Intento 1: Componentes directamente en el Software System**
+```dsl
+tiendaEnLinea = softwareSystem "Tienda" {
+    productList = component "Lista de Productos"  // ❌ ERROR
+    // Los componentes SOLO pueden estar dentro de containers
+}
+```
+**Resultado**: Error de sintaxis. Structurizr no permite componentes fuera de contenedores.
+
+**Intento 2: Ocultar borders con estilos**
+```dsl
+element "Container" {
+    stroke #438dd5
+    strokeWidth 0  // Intentar hacer invisible el borde
+}
+```
+**Resultado**: El rectángulo sigue visible, solo sin borde.
+
+### ✅ Solución Elegida: Cambiar el nivel de abstracción
+
+**En lugar de usar una vista de componentes (C3), usar una vista de contenedores (C2)**
+
+```dsl
+workspace {
+    model {
+        tiendaEnLinea = softwareSystem "Tienda en Línea Simple" {
+            // Modelar como CONTAINERS en lugar de components
+            productList = container "Lista de Productos" "..." "React Component"
+            shoppingCart = container "Carrito de Compras" "..." "React Component"
+            paymentForm = container "Formulario de Pago" "..." "React Component"
+            api = container "API de Tienda" "..." "Node.js"
+            database = container "Base de Datos" "..." "PostgreSQL"
+        }
+    }
+    
+    views {
+        container tiendaEnLinea {  // Vista C2
+            include *
+            autoLayout lr
+        }
+    }
+}
+```
+
+### ¿Por qué funciona?
+
+- En una **vista de contenedores (C2)**, Structurizr muestra todos los contenedores al mismo nivel, sin el rectángulo del Software System visible dentro del diagrama
+- Solo aparece el título del Software System como etiqueta, no como un boundary box
+- Visualmente es más limpio: todos los elementos (Lista de Productos, Carrito, API, BD) están al mismo nivel
+
+### Trade-off
+
+- **Ventaja**: Visualización limpia sin rectángulos anidados
+- **Desventaja**: Técnicamente estamos en C2, no en C3 (pero para este caso de uso específico, funciona perfectamente)
+
+---
+
+## 2. Mantener el Contexto en Diagramas C3
+
+### El problema
+
+Al crear una vista de componentes (C3) que hace zoom en un contenedor específico (ej: "Aplicación Web"), por defecto Structurizr solo muestra:
+- Los componentes internos del contenedor
+- Las relaciones directas entre esos componentes
+
+**Se pierde**: Cliente, API, Base de Datos, Pasarela de Pago (elementos del C2)
+
+### ¿Por qué es importante mantener el contexto?
+
+El modelo C4 sugiere que cada nivel debe mostrar:
+1. **El foco principal**: Los elementos en los que estamos haciendo zoom
+2. **El contexto**: Los elementos externos con los que interactúa
+
+Sin contexto, el diagrama C3 es difícil de entender porque no se ve con qué sistemas/contenedores se comunican los componentes.
+
+### ✅ Solución: Include explícito de elementos externos
+
+```dsl
+views {
+    # Vista C2 - Muestra todos los contenedores
+    container tiendaEnLinea "Container_TiendaEnLinea" {
+        include *
+        autoLayout lr
+    }
+    
+    # Vista C3 - Zoom en "Aplicación Web" CON contexto
+    component webApp "Component_AplicacionWeb" {
+        include *                # Incluye todos los componentes de webApp
+        # Incluir elementos externos para mantener contexto:
+        include api              # Container externo
+        include database         # Container externo
+        include paymentGateway   # Software System externo
+        include customer         # Person externo
+        autoLayout lr
+    }
+}
+```
+
+### ¿Qué logra esto?
+
+El diagrama C3 resultante muestra:
+
+**Dentro del rectángulo "Aplicación Web"**:
+- Lista de Productos (componente)
+- Carrito de Compras (componente)
+- Formulario de Pago (componente)
+
+**Fuera, como contexto visible**:
+- Cliente (person)
+- API de Tienda (container)
+- Base de Datos (container)
+- Pasarela de Pago (software system)
+
+### Visualización correcta según C4
+
+```
+┌─────────────────────────────────────────────────────────────┐
+│                   Tienda en Línea Simple                     │
+│  ┌────────────────────────────────────────────────────┐     │
+│  │           Aplicación Web [Container]               │     │
+│  │  ┌─────────────────┐  ┌─────────────────┐        │     │
+│  │  │ Lista Productos │  │ Carrito Compras │        │     │
+│  │  └────────┬────────┘  └────────┬────────┘        │     │
+│  │           │                     │                  │     │
+│  │  ┌────────▼─────────────────────▼────────┐        │     │
+│  │  │      Formulario de Pago              │        │     │
+│  │  └──────────────────┬────────────────────┘        │     │
+│  └───────────────────┼──────────────────────────────┘     │
+│                       │                                     │
+│         ┌─────────────▼──────────┐                         │
+│         │   API de Tienda        │                         │
+│         └──────┬─────────┬───────┘                         │
+└────────────────┼─────────┼─────────────────────────────────┘
+                 │         │
+         ┌───────▼──┐   ┌──▼─────────────┐
+         │Base Datos│   │Pasarela de Pago│
+         └──────────┘   └────────────────┘
+```
+
+---
+
+## Resumen de Decisiones
+
+| Aspecto | Problema | Solución Adoptada |
+|---------|----------|-------------------|
+| **Dobles rectángulos** | Vista C3 mostraba Software System + Container como rectángulos anidados | Cambiar a vista C2 (container view) modelando elementos como containers en lugar de components |
+| **Pérdida de contexto en C3** | Al hacer zoom, desaparecían elementos externos (API, BD, etc.) | Usar `include` explícito en la vista de componentes para mantener elementos del C2 visibles |
+| **Nivel de abstracción** | Inconsistencia entre modelo y vista | Para visualización simple: usar C2. Para análisis detallado con contexto: usar C3 con includes explícitos |
+
+---
+
+## Recomendación Final
+
+**Para tu caso de uso (Tienda en Línea Simple)**:
+
+- **Usa la Opción 1 (vista C2)** si necesitas una visualización limpia y simple donde todos los elementos estén al mismo nivel
+- **Usa la vista C3 con contexto** si necesitas documentar formalmente cómo funcionan los componentes internos de la Aplicación Web, manteniendo visible su interacción con sistemas externos
+
+Ambas son válidas según C4, depende del nivel de detalle que necesites comunicar a tu audiencia.

@@ -1,0 +1,148 @@
+@startuml
+set separator none
+title Paquetería de última milla - Containers
+
+left to right direction
+
+skinparam {
+  arrowFontSize 10
+  defaultTextAlignment center
+  wrapWidth 200
+  maxMessageSize 100
+}
+
+hide stereotype
+
+skinparam rectangle<<Paqueteríadeúltimamilla.APIdePaquetería>> {
+  BackgroundColor #438dd5
+  FontColor #ffffff
+  BorderColor #2e6295
+  shadowing false
+}
+skinparam rectangle<<Paqueteríadeúltimamilla.AppdeSeguimiento>> {
+  BackgroundColor #438dd5
+  FontColor #ffffff
+  BorderColor #2e6295
+  shadowing false
+}
+skinparam rectangle<<Paqueteríadeúltimamilla.AppdeTransportista>> {
+  BackgroundColor #438dd5
+  FontColor #ffffff
+  BorderColor #2e6295
+  shadowing false
+}
+skinparam database<<Paqueteríadeúltimamilla.BasedeDatos>> {
+  BackgroundColor #438dd5
+  FontColor #ffffff
+  BorderColor #2e6295
+  shadowing false
+}
+skinparam rectangle<<Paqueteríadeúltimamilla.CalculadordeCostos>> {
+  BackgroundColor #66bb6a
+  FontColor #000000
+  BorderColor #2e7d32
+  shadowing false
+}
+skinparam person<<Destinatario>> {
+  BackgroundColor #08427b
+  FontColor #ffffff
+  BorderColor #052e56
+  shadowing false
+}
+skinparam rectangle<<Paqueteríadeúltimamilla.FormulariodeEnvío>> {
+  BackgroundColor #66bb6a
+  FontColor #000000
+  BorderColor #2e7d32
+  shadowing false
+}
+skinparam rectangle<<PlataformaLogística>> {
+  BackgroundColor #999999
+  FontColor #ffffff
+  BorderColor #6b6b6b
+  shadowing false
+}
+skinparam rectangle<<Paqueteríadeúltimamilla.PortaldeRemitente>> {
+  BackgroundColor #2e7d32
+  FontColor #ffffff
+  BorderColor #1b5e20
+  shadowing false
+}
+skinparam rectangle<<Paqueteríadeúltimamilla.RastreadordeEnvío>> {
+  BackgroundColor #66bb6a
+  FontColor #000000
+  BorderColor #2e7d32
+  shadowing false
+}
+skinparam person<<Remitente>> {
+  BackgroundColor #08427b
+  FontColor #ffffff
+  BorderColor #052e56
+  shadowing false
+}
+skinparam rectangle<<ServiciodeMapas>> {
+  BackgroundColor #999999
+  FontColor #ffffff
+  BorderColor #6b6b6b
+  shadowing false
+}
+skinparam rectangle<<ServiciodeNotificaciones>> {
+  BackgroundColor #999999
+  FontColor #ffffff
+  BorderColor #6b6b6b
+  shadowing false
+}
+skinparam person<<Transportista>> {
+  BackgroundColor #08427b
+  FontColor #ffffff
+  BorderColor #052e56
+  shadowing false
+}
+skinparam rectangle<<Paqueteríadeúltimamilla.ValidadordeDirección>> {
+  BackgroundColor #66bb6a
+  FontColor #000000
+  BorderColor #2e7d32
+  shadowing false
+}
+skinparam rectangle<<Paqueteríadeúltimamilla>> {
+  BorderColor #0b4884
+  FontColor #0b4884
+  shadowing false
+}
+
+rectangle "==Servicio de Mapas\n<size:10>[Software System]</size>\n\nSistema para navegación y optimización de rutas." <<ServiciodeMapas>> as ServiciodeMapas
+rectangle "==Servicio de Notificaciones\n<size:10>[Software System]</size>\n\nSistema para actualizaciones de entrega." <<ServiciodeNotificaciones>> as ServiciodeNotificaciones
+rectangle "==Plataforma Logística\n<size:10>[Software System]</size>\n\nSistema externo para gestión de inventario y envíos." <<PlataformaLogística>> as PlataformaLogística
+person "==Remitente\n<size:10>[Person]</size>\n\nUsuario que envía paquetes." <<Remitente>> as Remitente
+person "==Destinatario\n<size:10>[Person]</size>\n\nUsuario que recibe paquetes." <<Destinatario>> as Destinatario
+person "==Transportista\n<size:10>[Person]</size>\n\nUsuario que entrega paquetes." <<Transportista>> as Transportista
+
+rectangle "Paquetería de última milla\n<size:10>[Software System]</size>" <<Paqueteríadeúltimamilla>> {
+  rectangle "==App de Seguimiento\n<size:10>[Container: React Native]</size>\n\nInterfaz móvil para rastrear paquetes." <<Paqueteríadeúltimamilla.AppdeSeguimiento>> as Paqueteríadeúltimamilla.AppdeSeguimiento
+  rectangle "==App de Transportista\n<size:10>[Container: React Native]</size>\n\nInterfaz para gestionar entregas." <<Paqueteríadeúltimamilla.AppdeTransportista>> as Paqueteríadeúltimamilla.AppdeTransportista
+  rectangle "==API de Paquetería\n<size:10>[Container: Node.js]</size>\n\nManeja envíos, seguimiento y entregas." <<Paqueteríadeúltimamilla.APIdePaquetería>> as Paqueteríadeúltimamilla.APIdePaquetería
+  database "==Base de Datos\n<size:10>[Container: PostgreSQL]</size>\n\nAlmacena envíos, usuarios y rutas." <<Paqueteríadeúltimamilla.BasedeDatos>> as Paqueteríadeúltimamilla.BasedeDatos
+  rectangle "==Portal de Remitente\n<size:10>[Container: React]</size>\n\nInterfaz para crear envíos." <<Paqueteríadeúltimamilla.PortaldeRemitente>> as Paqueteríadeúltimamilla.PortaldeRemitente
+  rectangle "==Formulario de Envío\n<size:10>[Container: React Component]</size>\n\nPermite ingresar datos del paquete y destinatario." <<Paqueteríadeúltimamilla.FormulariodeEnvío>> as Paqueteríadeúltimamilla.FormulariodeEnvío
+  rectangle "==Validador de Dirección\n<size:10>[Container: React Component]</size>\n\nVerifica direcciones de envío y entrega." <<Paqueteríadeúltimamilla.ValidadordeDirección>> as Paqueteríadeúltimamilla.ValidadordeDirección
+  rectangle "==Calculador de Costos\n<size:10>[Container: React Component]</size>\n\nCalcula tarifas según distancia y peso." <<Paqueteríadeúltimamilla.CalculadordeCostos>> as Paqueteríadeúltimamilla.CalculadordeCostos
+  rectangle "==Rastreador de Envío\n<size:10>[Container: React Component]</size>\n\nMuestra estado del envío en tiempo real." <<Paqueteríadeúltimamilla.RastreadordeEnvío>> as Paqueteríadeúltimamilla.RastreadordeEnvío
+}
+
+Remitente .[#707070,thickness=2].> Paqueteríadeúltimamilla.PortaldeRemitente : "<color:#707070>Crea envíos"
+Destinatario .[#707070,thickness=2].> Paqueteríadeúltimamilla.AppdeSeguimiento : "<color:#707070>Rastrea paquetes"
+Transportista .[#707070,thickness=2].> Paqueteríadeúltimamilla.AppdeTransportista : "<color:#707070>Gestiona entregas"
+Paqueteríadeúltimamilla.PortaldeRemitente .[#707070,thickness=2].> Paqueteríadeúltimamilla.FormulariodeEnvío : "<color:#707070>Ingresa datos"
+Paqueteríadeúltimamilla.PortaldeRemitente .[#707070,thickness=2].> Paqueteríadeúltimamilla.ValidadordeDirección : "<color:#707070>Valida direcciones"
+Paqueteríadeúltimamilla.PortaldeRemitente .[#707070,thickness=2].> Paqueteríadeúltimamilla.CalculadordeCostos : "<color:#707070>Calcula costos"
+Paqueteríadeúltimamilla.PortaldeRemitente .[#707070,thickness=2].> Paqueteríadeúltimamilla.RastreadordeEnvío : "<color:#707070>Rastrea envío"
+Paqueteríadeúltimamilla.FormulariodeEnvío .[#707070,thickness=2].> Paqueteríadeúltimamilla.APIdePaquetería : "<color:#707070>Crea envío"
+Paqueteríadeúltimamilla.ValidadordeDirección .[#707070,thickness=2].> Paqueteríadeúltimamilla.APIdePaquetería : "<color:#707070>Valida dirección"
+Paqueteríadeúltimamilla.CalculadordeCostos .[#707070,thickness=2].> Paqueteríadeúltimamilla.APIdePaquetería : "<color:#707070>Calcula tarifa"
+Paqueteríadeúltimamilla.RastreadordeEnvío .[#707070,thickness=2].> Paqueteríadeúltimamilla.APIdePaquetería : "<color:#707070>Consulta estado"
+Paqueteríadeúltimamilla.AppdeSeguimiento .[#707070,thickness=2].> Paqueteríadeúltimamilla.APIdePaquetería : "<color:#707070>Consulta estado"
+Paqueteríadeúltimamilla.AppdeTransportista .[#707070,thickness=2].> Paqueteríadeúltimamilla.APIdePaquetería : "<color:#707070>Actualiza estado"
+Paqueteríadeúltimamilla.APIdePaquetería .[#707070,thickness=2].> Paqueteríadeúltimamilla.BasedeDatos : "<color:#707070>Lee/escribe datos"
+Paqueteríadeúltimamilla.APIdePaquetería .[#707070,thickness=2].> ServiciodeMapas : "<color:#707070>Optimiza rutas"
+Paqueteríadeúltimamilla.APIdePaquetería .[#707070,thickness=2].> ServiciodeNotificaciones : "<color:#707070>Envía notificaciones"
+Paqueteríadeúltimamilla.APIdePaquetería .[#707070,thickness=2].> PlataformaLogística : "<color:#707070>Coordina envíos"
+@enduml

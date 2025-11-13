@@ -1,0 +1,46 @@
+@startuml
+set separator none
+title Red Social de Microblogging - Aplicación Móvil - Components
+
+left to right direction
+
+skinparam {
+  arrowFontSize 10
+  defaultTextAlignment center
+  wrapWidth 200
+  maxMessageSize 100
+}
+
+hide stereotype
+
+skinparam rectangle<<AlmacenamientoMultimedia>> {
+  BackgroundColor #999999
+  FontColor #ffffff
+  BorderColor #6b6b6b
+  shadowing false
+}
+skinparam rectangle<<ServiciodeNotificaciones>> {
+  BackgroundColor #999999
+  FontColor #ffffff
+  BorderColor #6b6b6b
+  shadowing false
+}
+skinparam rectangle<<SistemadeCache>> {
+  BackgroundColor #999999
+  FontColor #ffffff
+  BorderColor #6b6b6b
+  shadowing false
+}
+skinparam person<<Usuario>> {
+  BackgroundColor #08427b
+  FontColor #ffffff
+  BorderColor #052e56
+  shadowing false
+}
+
+person "==Usuario\n<size:10>[Person]</size>\n\nUsuario que publica mensajes cortos, sigue a otros y reacciona a contenidos." <<Usuario>> as Usuario
+rectangle "==Sistema de Cache\n<size:10>[Software System]</size>\n\nAlmacena datos temporales para rendimiento." <<SistemadeCache>> as SistemadeCache
+rectangle "==Servicio de Notificaciones\n<size:10>[Software System]</size>\n\nSistema para enviar notificaciones push y email." <<ServiciodeNotificaciones>> as ServiciodeNotificaciones
+rectangle "==Almacenamiento Multimedia\n<size:10>[Software System]</size>\n\nServicio para guardar imágenes y videos adjuntos." <<AlmacenamientoMultimedia>> as AlmacenamientoMultimedia
+
+@enduml

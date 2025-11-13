@@ -1,0 +1,134 @@
+@startuml
+set separator none
+title Red Social Profesional - Containers
+
+left to right direction
+
+skinparam {
+  arrowFontSize 10
+  defaultTextAlignment center
+  wrapWidth 200
+  maxMessageSize 100
+}
+
+hide stereotype
+
+skinparam rectangle<<RedSocialProfesional.APIdeNetworking>> {
+  BackgroundColor #438dd5
+  FontColor #ffffff
+  BorderColor #2e6295
+  shadowing false
+}
+skinparam rectangle<<AlmacenamientoMultimedia>> {
+  BackgroundColor #999999
+  FontColor #ffffff
+  BorderColor #6b6b6b
+  shadowing false
+}
+skinparam rectangle<<RedSocialProfesional.AplicaciónMóvil>> {
+  BackgroundColor #2e7d32
+  FontColor #ffffff
+  BorderColor #1b5e20
+  shadowing false
+}
+skinparam rectangle<<RedSocialProfesional.AplicaciónWeb>> {
+  BackgroundColor #438dd5
+  FontColor #ffffff
+  BorderColor #2e6295
+  shadowing false
+}
+skinparam database<<RedSocialProfesional.BasedeDatos>> {
+  BackgroundColor #438dd5
+  FontColor #ffffff
+  BorderColor #2e6295
+  shadowing false
+}
+skinparam rectangle<<BolsadeTrabajo>> {
+  BackgroundColor #999999
+  FontColor #ffffff
+  BorderColor #6b6b6b
+  shadowing false
+}
+skinparam rectangle<<RedSocialProfesional.CentrodeNotificaciones>> {
+  BackgroundColor #66bb6a
+  FontColor #000000
+  BorderColor #2e7d32
+  shadowing false
+}
+skinparam rectangle<<RedSocialProfesional.EmparejadordeEmpleos>> {
+  BackgroundColor #66bb6a
+  FontColor #000000
+  BorderColor #2e7d32
+  shadowing false
+}
+skinparam rectangle<<RedSocialProfesional.InterfazdeMensajería>> {
+  BackgroundColor #66bb6a
+  FontColor #000000
+  BorderColor #2e7d32
+  shadowing false
+}
+skinparam rectangle<<MotordeBúsquedaProfesional>> {
+  BackgroundColor #999999
+  FontColor #ffffff
+  BorderColor #6b6b6b
+  shadowing false
+}
+skinparam person<<Profesional>> {
+  BackgroundColor #08427b
+  FontColor #ffffff
+  BorderColor #052e56
+  shadowing false
+}
+skinparam rectangle<<ServiciodeEmail>> {
+  BackgroundColor #999999
+  FontColor #ffffff
+  BorderColor #6b6b6b
+  shadowing false
+}
+skinparam rectangle<<RedSocialProfesional.VisordePerfiles>> {
+  BackgroundColor #66bb6a
+  FontColor #000000
+  BorderColor #2e7d32
+  shadowing false
+}
+skinparam rectangle<<RedSocialProfesional>> {
+  BorderColor #0b4884
+  FontColor #0b4884
+  shadowing false
+}
+
+rectangle "==Servicio de Email\n<size:10>[Software System]</size>\n\nSistema para envío de invitaciones y notificaciones profesionales." <<ServiciodeEmail>> as ServiciodeEmail
+rectangle "==Bolsa de Trabajo\n<size:10>[Software System]</size>\n\nPlataforma externa para publicación de ofertas laborales." <<BolsadeTrabajo>> as BolsadeTrabajo
+rectangle "==Almacenamiento Multimedia\n<size:10>[Software System]</size>\n\nServicio para guardar CVs, fotos de perfil y documentos." <<AlmacenamientoMultimedia>> as AlmacenamientoMultimedia
+rectangle "==Motor de Búsqueda Profesional\n<size:10>[Software System]</size>\n\nServicio para buscar perfiles y oportunidades laborales." <<MotordeBúsquedaProfesional>> as MotordeBúsquedaProfesional
+person "==Profesional\n<size:10>[Person]</size>\n\nUsuario que crea perfiles laborales, establece contactos y comparte contenido profesional." <<Profesional>> as Profesional
+
+rectangle "Red Social Profesional\n<size:10>[Software System]</size>" <<RedSocialProfesional>> {
+  database "==Base de Datos\n<size:10>[Container: PostgreSQL]</size>\n\nAlmacena perfiles, conexiones y contenido." <<RedSocialProfesional.BasedeDatos>> as RedSocialProfesional.BasedeDatos
+  rectangle "==Aplicación Web\n<size:10>[Container: React]</size>\n\nInterfaz web para networking profesional." <<RedSocialProfesional.AplicaciónWeb>> as RedSocialProfesional.AplicaciónWeb
+  rectangle "==Aplicación Móvil\n<size:10>[Container: React Native]</size>\n\nApp móvil para acceso profesional." <<RedSocialProfesional.AplicaciónMóvil>> as RedSocialProfesional.AplicaciónMóvil
+  rectangle "==Visor de Perfiles\n<size:10>[Container: React Native Component]</size>\n\nMuestra perfiles profesionales en móvil." <<RedSocialProfesional.VisordePerfiles>> as RedSocialProfesional.VisordePerfiles
+  rectangle "==Interfaz de Mensajería\n<size:10>[Container: React Native Component]</size>\n\nPermite comunicación directa entre profesionales." <<RedSocialProfesional.InterfazdeMensajería>> as RedSocialProfesional.InterfazdeMensajería
+  rectangle "==Emparejador de Empleos\n<size:10>[Container: React Native Component]</size>\n\nSugiere ofertas basadas en perfil." <<RedSocialProfesional.EmparejadordeEmpleos>> as RedSocialProfesional.EmparejadordeEmpleos
+  rectangle "==Centro de Notificaciones\n<size:10>[Container: React Native Component]</size>\n\nMuestra alertas de conexiones y mensajes." <<RedSocialProfesional.CentrodeNotificaciones>> as RedSocialProfesional.CentrodeNotificaciones
+  rectangle "==API de Networking\n<size:10>[Container: Node.js]</size>\n\nManeja perfiles, conexiones y publicaciones." <<RedSocialProfesional.APIdeNetworking>> as RedSocialProfesional.APIdeNetworking
+}
+
+Profesional .[#707070,thickness=2].> RedSocialProfesional.AplicaciónWeb : "<color:#707070>Networking profesional"
+Profesional .[#707070,thickness=2].> RedSocialProfesional.AplicaciónMóvil : "<color:#707070>Acceso móvil"
+RedSocialProfesional.AplicaciónMóvil .[#707070,thickness=2].> RedSocialProfesional.VisordePerfiles : "<color:#707070>Ve perfiles"
+RedSocialProfesional.AplicaciónMóvil .[#707070,thickness=2].> RedSocialProfesional.InterfazdeMensajería : "<color:#707070>Envía mensajes"
+RedSocialProfesional.AplicaciónMóvil .[#707070,thickness=2].> RedSocialProfesional.EmparejadordeEmpleos : "<color:#707070>Busca empleos"
+RedSocialProfesional.AplicaciónMóvil .[#707070,thickness=2].> RedSocialProfesional.CentrodeNotificaciones : "<color:#707070>Ve notificaciones"
+RedSocialProfesional.AplicaciónMóvil .[#707070,thickness=2].> RedSocialProfesional.APIdeNetworking : "<color:#707070>Envía solicitudes"
+RedSocialProfesional.VisordePerfiles .[#707070,thickness=2].> RedSocialProfesional.APIdeNetworking : "<color:#707070>Carga perfiles"
+RedSocialProfesional.InterfazdeMensajería .[#707070,thickness=2].> RedSocialProfesional.APIdeNetworking : "<color:#707070>Envía mensajes"
+RedSocialProfesional.EmparejadordeEmpleos .[#707070,thickness=2].> RedSocialProfesional.APIdeNetworking : "<color:#707070>Busca ofertas"
+RedSocialProfesional.CentrodeNotificaciones .[#707070,thickness=2].> RedSocialProfesional.APIdeNetworking : "<color:#707070>Carga notificaciones"
+RedSocialProfesional.AplicaciónWeb .[#707070,thickness=2].> RedSocialProfesional.APIdeNetworking : "<color:#707070>Envía solicitudes"
+RedSocialProfesional.APIdeNetworking .[#707070,thickness=2].> RedSocialProfesional.BasedeDatos : "<color:#707070>Lee/escribe datos"
+RedSocialProfesional.APIdeNetworking .[#707070,thickness=2].> ServiciodeEmail : "<color:#707070>Envía invitaciones"
+RedSocialProfesional.APIdeNetworking .[#707070,thickness=2].> BolsadeTrabajo : "<color:#707070>Gestiona ofertas"
+RedSocialProfesional.APIdeNetworking .[#707070,thickness=2].> AlmacenamientoMultimedia : "<color:#707070>Almacena documentos"
+RedSocialProfesional.APIdeNetworking .[#707070,thickness=2].> MotordeBúsquedaProfesional : "<color:#707070>Busca profesionales"
+@enduml

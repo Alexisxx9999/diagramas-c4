@@ -1,0 +1,20 @@
+{
+  "name": "50-sistemas",
+  "version": "1.0.0",
+  "description": "This GitHub repository contains the Structurizr CLI - a command line utility for Structurizr, designed to be used in conjunction with the [Structurizr DSL](https://github.com/structurizr/dsl).",
+  "main": "generate_pdfs.js",
+  "directories": {
+    "doc": "docs",
+    "lib": "lib"
+  },
+  "scripts": {
+    "test": "echo \"Error: no test specified\" && exit 1"
+  },
+  "keywords": [],
+  "author": "",
+  "license": "ISC",
+  "type": "module",
+  "dependencies": {
+    "pdfkit": "^0.17.2"
+  }
+}

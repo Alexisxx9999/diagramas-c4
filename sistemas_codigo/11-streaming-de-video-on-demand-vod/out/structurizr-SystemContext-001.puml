@@ -1,0 +1,57 @@
+@startuml
+set separator none
+title Streaming de Video on-demand (VOD) - System Context
+
+left to right direction
+
+skinparam {
+  arrowFontSize 10
+  defaultTextAlignment center
+  wrapWidth 200
+  maxMessageSize 100
+}
+
+hide stereotype
+
+skinparam rectangle<<CDN>> {
+  BackgroundColor #999999
+  FontColor #ffffff
+  BorderColor #6b6b6b
+  shadowing false
+}
+skinparam rectangle<<MotordeRecomendaciones>> {
+  BackgroundColor #999999
+  FontColor #ffffff
+  BorderColor #6b6b6b
+  shadowing false
+}
+skinparam rectangle<<PasareladePago>> {
+  BackgroundColor #999999
+  FontColor #ffffff
+  BorderColor #6b6b6b
+  shadowing false
+}
+skinparam rectangle<<StreamingdeVideoondemandVOD>> {
+  BackgroundColor #1168bd
+  FontColor #ffffff
+  BorderColor #0b4884
+  shadowing false
+}
+skinparam person<<Usuario>> {
+  BackgroundColor #08427b
+  FontColor #ffffff
+  BorderColor #052e56
+  shadowing false
+}
+
+person "==Usuario\n<size:10>[Person]</size>\n\nUsuario que reproduce series o películas bajo demanda con perfiles y recomendaciones." <<Usuario>> as Usuario
+rectangle "==Streaming de Video on-demand (VOD)\n<size:10>[Software System]</size>\n\nPlataforma de reproducción de series o películas bajo demanda con perfiles y recomendaciones." <<StreamingdeVideoondemandVOD>> as StreamingdeVideoondemandVOD
+rectangle "==Pasarela de Pago\n<size:10>[Software System]</size>\n\nSistema para procesar suscripciones y pagos." <<PasareladePago>> as PasareladePago
+rectangle "==CDN\n<size:10>[Software System]</size>\n\nRed de entrega de contenido para distribución global de video." <<CDN>> as CDN
+rectangle "==Motor de Recomendaciones\n<size:10>[Software System]</size>\n\nServicio para generar sugerencias personalizadas." <<MotordeRecomendaciones>> as MotordeRecomendaciones
+
+Usuario .[#707070,thickness=2].> StreamingdeVideoondemandVOD : "<color:#707070>Ve contenido bajo demanda"
+StreamingdeVideoondemandVOD .[#707070,thickness=2].> PasareladePago : "<color:#707070>Procesa pagos"
+StreamingdeVideoondemandVOD .[#707070,thickness=2].> CDN : "<color:#707070>Entrega video"
+StreamingdeVideoondemandVOD .[#707070,thickness=2].> MotordeRecomendaciones : "<color:#707070>Genera recomendaciones"
+@enduml

@@ -1,0 +1,135 @@
+@startuml
+set separator none
+title Supermercado Online - Containers
+
+left to right direction
+
+skinparam {
+  arrowFontSize 10
+  defaultTextAlignment center
+  wrapWidth 200
+  maxMessageSize 100
+}
+
+hide stereotype
+
+skinparam rectangle<<SupermercadoOnline.APIdelSupermercado>> {
+  BackgroundColor #438dd5
+  FontColor #ffffff
+  BorderColor #2e6295
+  shadowing false
+}
+skinparam rectangle<<SupermercadoOnline.AplicaciónMóvil>> {
+  BackgroundColor #438dd5
+  FontColor #ffffff
+  BorderColor #2e6295
+  shadowing false
+}
+skinparam rectangle<<SupermercadoOnline.AplicaciónWeb>> {
+  BackgroundColor #438dd5
+  FontColor #ffffff
+  BorderColor #2e6295
+  shadowing false
+}
+skinparam database<<SupermercadoOnline.BasedeDatos>> {
+  BackgroundColor #438dd5
+  FontColor #ffffff
+  BorderColor #2e6295
+  shadowing false
+}
+skinparam person<<Cliente>> {
+  BackgroundColor #08427b
+  FontColor #ffffff
+  BorderColor #052e56
+  shadowing false
+}
+skinparam rectangle<<SupermercadoOnline.ControladordeStock>> {
+  BackgroundColor #66bb6a
+  FontColor #000000
+  BorderColor #2e7d32
+  shadowing false
+}
+skinparam rectangle<<SupermercadoOnline.GestordeReorden>> {
+  BackgroundColor #66bb6a
+  FontColor #000000
+  BorderColor #2e7d32
+  shadowing false
+}
+skinparam rectangle<<SupermercadoOnline.InterfazdeProveedores>> {
+  BackgroundColor #66bb6a
+  FontColor #000000
+  BorderColor #2e7d32
+  shadowing false
+}
+skinparam rectangle<<SupermercadoOnline.MotordeAnalytics>> {
+  BackgroundColor #66bb6a
+  FontColor #000000
+  BorderColor #2e7d32
+  shadowing false
+}
+skinparam rectangle<<PasareladePago>> {
+  BackgroundColor #999999
+  FontColor #ffffff
+  BorderColor #6b6b6b
+  shadowing false
+}
+skinparam rectangle<<ServiciodeEntrega>> {
+  BackgroundColor #999999
+  FontColor #ffffff
+  BorderColor #6b6b6b
+  shadowing false
+}
+skinparam rectangle<<SupermercadoOnline.SistemadeInventario>> {
+  BackgroundColor #2e7d32
+  FontColor #ffffff
+  BorderColor #1b5e20
+  shadowing false
+}
+skinparam rectangle<<SupermercadoOnline.VerificadordeDisponibilidad>> {
+  BackgroundColor #66bb6a
+  FontColor #000000
+  BorderColor #2e7d32
+  shadowing false
+}
+skinparam rectangle<<SupermercadoOnline>> {
+  BorderColor #0b4884
+  FontColor #0b4884
+  shadowing false
+}
+
+rectangle "==Pasarela de Pago\n<size:10>[Software System]</size>\n\nSistema externo para procesar pagos." <<PasareladePago>> as PasareladePago
+rectangle "==Servicio de Entrega\n<size:10>[Software System]</size>\n\nSistema externo para entregas programadas." <<ServiciodeEntrega>> as ServiciodeEntrega
+person "==Cliente\n<size:10>[Person]</size>\n\nUsuario que compra productos de consumo masivo con entregas programadas." <<Cliente>> as Cliente
+
+rectangle "Supermercado Online\n<size:10>[Software System]</size>" <<SupermercadoOnline>> {
+  rectangle "==Gestor de Reorden\n<size:10>[Container: Container Component]</size>\n\nGenera alertas para reabastecimiento." <<SupermercadoOnline.GestordeReorden>> as SupermercadoOnline.GestordeReorden
+  rectangle "==Interfaz de Proveedores\n<size:10>[Container: Container Component]</size>\n\nIntegra con proveedores para pedidos." <<SupermercadoOnline.InterfazdeProveedores>> as SupermercadoOnline.InterfazdeProveedores
+  rectangle "==Motor de Analytics\n<size:10>[Container: Container Component]</size>\n\nAnaliza patrones de venta y demanda." <<SupermercadoOnline.MotordeAnalytics>> as SupermercadoOnline.MotordeAnalytics
+  rectangle "==Aplicación Web\n<size:10>[Container: React]</size>\n\nInterfaz web para navegar catálogo y hacer pedidos." <<SupermercadoOnline.AplicaciónWeb>> as SupermercadoOnline.AplicaciónWeb
+  rectangle "==Aplicación Móvil\n<size:10>[Container: React Native]</size>\n\nApp móvil para compras rápidas." <<SupermercadoOnline.AplicaciónMóvil>> as SupermercadoOnline.AplicaciónMóvil
+  rectangle "==API del Supermercado\n<size:10>[Container: Node.js]</size>\n\nManeja lógica de negocio, inventario y pedidos." <<SupermercadoOnline.APIdelSupermercado>> as SupermercadoOnline.APIdelSupermercado
+  database "==Base de Datos\n<size:10>[Container: PostgreSQL]</size>\n\nAlmacena productos, usuarios y pedidos." <<SupermercadoOnline.BasedeDatos>> as SupermercadoOnline.BasedeDatos
+  rectangle "==Sistema de Inventario\n<size:10>[Container: Container]</size>\n\nGestiona stock y disponibilidad." <<SupermercadoOnline.SistemadeInventario>> as SupermercadoOnline.SistemadeInventario
+  rectangle "==Controlador de Stock\n<size:10>[Container: Container Component]</size>\n\nManeja operaciones CRUD de productos y stock." <<SupermercadoOnline.ControladordeStock>> as SupermercadoOnline.ControladordeStock
+  rectangle "==Verificador de Disponibilidad\n<size:10>[Container: Container Component]</size>\n\nComprueba stock antes de ventas." <<SupermercadoOnline.VerificadordeDisponibilidad>> as SupermercadoOnline.VerificadordeDisponibilidad
+}
+
+Cliente .[#707070,thickness=2].> SupermercadoOnline.AplicaciónWeb : "<color:#707070>Hace pedidos"
+Cliente .[#707070,thickness=2].> SupermercadoOnline.AplicaciónMóvil : "<color:#707070>Compra rápida"
+SupermercadoOnline.AplicaciónWeb .[#707070,thickness=2].> SupermercadoOnline.APIdelSupermercado : "<color:#707070>Envía pedidos"
+SupermercadoOnline.AplicaciónMóvil .[#707070,thickness=2].> SupermercadoOnline.APIdelSupermercado : "<color:#707070>Envía pedidos"
+SupermercadoOnline.APIdelSupermercado .[#707070,thickness=2].> SupermercadoOnline.BasedeDatos : "<color:#707070>Lee/escribe datos"
+SupermercadoOnline.APIdelSupermercado .[#707070,thickness=2].> SupermercadoOnline.SistemadeInventario : "<color:#707070>Verifica stock"
+SupermercadoOnline.SistemadeInventario .[#707070,thickness=2].> SupermercadoOnline.ControladordeStock : "<color:#707070>Gestiona stock"
+SupermercadoOnline.SistemadeInventario .[#707070,thickness=2].> SupermercadoOnline.VerificadordeDisponibilidad : "<color:#707070>Verifica disponibilidad"
+SupermercadoOnline.SistemadeInventario .[#707070,thickness=2].> SupermercadoOnline.GestordeReorden : "<color:#707070>Gestiona reorden"
+SupermercadoOnline.SistemadeInventario .[#707070,thickness=2].> SupermercadoOnline.InterfazdeProveedores : "<color:#707070>Integra proveedores"
+SupermercadoOnline.SistemadeInventario .[#707070,thickness=2].> SupermercadoOnline.MotordeAnalytics : "<color:#707070>Analiza datos"
+SupermercadoOnline.ControladordeStock .[#707070,thickness=2].> SupermercadoOnline.BasedeDatos : "<color:#707070>Actualiza stock"
+SupermercadoOnline.VerificadordeDisponibilidad .[#707070,thickness=2].> SupermercadoOnline.BasedeDatos : "<color:#707070>Consulta stock"
+SupermercadoOnline.GestordeReorden .[#707070,thickness=2].> SupermercadoOnline.BasedeDatos : "<color:#707070>Lee niveles"
+SupermercadoOnline.InterfazdeProveedores .[#707070,thickness=2].> SupermercadoOnline.BasedeDatos : "<color:#707070>Guarda pedidos"
+SupermercadoOnline.MotordeAnalytics .[#707070,thickness=2].> SupermercadoOnline.BasedeDatos : "<color:#707070>Lee ventas"
+SupermercadoOnline.APIdelSupermercado .[#707070,thickness=2].> PasareladePago : "<color:#707070>Procesa pagos"
+SupermercadoOnline.APIdelSupermercado .[#707070,thickness=2].> ServiciodeEntrega : "<color:#707070>Coordina entregas"
+@enduml

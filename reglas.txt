@@ -1,0 +1,56 @@
+🧩 Instrucción mejorada para revisión y corrección de diagramas C4
+
+De los diagramas generados en la carpeta sistema_codigo, necesito que revises y corrijas los diagramas de cada sistema (dentro de sus subcarpetas) solo si incumplen las siguientes reglas:
+
+Nivel C1 (Contexto):
+
+No deben incluir roles o actores internos; únicamente se representa la vista general del sistema y sus relaciones con otros sistemas o usuarios externos.
+
+No se deben mostrar componentes ni contenedores en este nivel.
+
+Delimitación del sistema:
+
+Debe existir solo un rectángulo principal con líneas entrecortadas (boundary) que englobe todo el sistema.
+
+No deben aparecer múltiples rectángulos de este tipo para subpartes, ya que eso genera confusión y puede interpretarse como si hubiera varios sistemas distintos.
+
+Nivel C3 (Componentes):
+
+Debe haber un diagrama C3 por cada componente interno relevante del sistema.
+
+Los diagramas C3 deben estar coherentemente relacionados entre sí y mantener consistencia con los niveles C1 y C2.
+
+No deben contener elementos o relaciones completamente distintos entre sí; deben reflejar la estructura lógica del mismo sistema.
+
+Al elaborar un C3, recuerda que este representa un “zoom” sobre un componente del nivel C2, por lo tanto:
+
+Debe mantener visibles los demás componentes y elementos externos (como APIs o servicios externos) aunque no se detallen.
+
+El foco debe estar en el funcionamiento interno del componente, sin eliminar el contexto general que lo rodea en el C2.
+
+En resumen:
+
+👉 C1 = visión global sin roles internos.
+👉 Un solo boundary general por sistema.
+👉 C3 = vista ampliada de cada componente, manteniendo el contexto general y coherencia con C1 y C2.
+
+
+
+(formas válidas del modelo C4):
+
+Internet Banking System
+[Software System]
+
+Container
+
+Container, Database
+
+Container, Mobile App
+
+Container, Web Browser
+
+Person
+
+Software System, Existing System
+
+Relationship

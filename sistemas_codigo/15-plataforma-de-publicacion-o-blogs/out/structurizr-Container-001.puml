@@ -1,0 +1,132 @@
+@startuml
+set separator none
+title Plataforma de Publicación o Blogs - Containers
+
+left to right direction
+
+skinparam {
+  arrowFontSize 10
+  defaultTextAlignment center
+  wrapWidth 200
+  maxMessageSize 100
+}
+
+hide stereotype
+
+skinparam rectangle<<PlataformadePublicaciónoBlogs.APIdeBlogs>> {
+  BackgroundColor #438dd5
+  FontColor #ffffff
+  BorderColor #2e6295
+  shadowing false
+}
+skinparam rectangle<<AlmacenamientoMultimedia>> {
+  BackgroundColor #999999
+  FontColor #ffffff
+  BorderColor #6b6b6b
+  shadowing false
+}
+skinparam rectangle<<PlataformadePublicaciónoBlogs.AplicaciónMóvil>> {
+  BackgroundColor #2e7d32
+  FontColor #ffffff
+  BorderColor #1b5e20
+  shadowing false
+}
+skinparam rectangle<<PlataformadePublicaciónoBlogs.AplicaciónWeb>> {
+  BackgroundColor #438dd5
+  FontColor #ffffff
+  BorderColor #2e6295
+  shadowing false
+}
+skinparam person<<Autor>> {
+  BackgroundColor #08427b
+  FontColor #ffffff
+  BorderColor #052e56
+  shadowing false
+}
+skinparam database<<PlataformadePublicaciónoBlogs.BasedeDatos>> {
+  BackgroundColor #438dd5
+  FontColor #ffffff
+  BorderColor #2e6295
+  shadowing false
+}
+skinparam rectangle<<PlataformadePublicaciónoBlogs.ComentadorMóvil>> {
+  BackgroundColor #66bb6a
+  FontColor #000000
+  BorderColor #2e7d32
+  shadowing false
+}
+skinparam rectangle<<PlataformadePublicaciónoBlogs.GuardadorOffline>> {
+  BackgroundColor #66bb6a
+  FontColor #000000
+  BorderColor #2e7d32
+  shadowing false
+}
+skinparam person<<Lector>> {
+  BackgroundColor #08427b
+  FontColor #ffffff
+  BorderColor #052e56
+  shadowing false
+}
+skinparam rectangle<<PlataformadePublicaciónoBlogs.LectorMóvil>> {
+  BackgroundColor #66bb6a
+  FontColor #000000
+  BorderColor #2e7d32
+  shadowing false
+}
+skinparam rectangle<<ServiciodeAnalytics>> {
+  BackgroundColor #999999
+  FontColor #ffffff
+  BorderColor #6b6b6b
+  shadowing false
+}
+skinparam rectangle<<ServiciodeEmail>> {
+  BackgroundColor #999999
+  FontColor #ffffff
+  BorderColor #6b6b6b
+  shadowing false
+}
+skinparam rectangle<<PlataformadePublicaciónoBlogs.SuscriptorMóvil>> {
+  BackgroundColor #66bb6a
+  FontColor #000000
+  BorderColor #2e7d32
+  shadowing false
+}
+skinparam rectangle<<PlataformadePublicaciónoBlogs>> {
+  BorderColor #0b4884
+  FontColor #0b4884
+  shadowing false
+}
+
+rectangle "==Servicio de Email\n<size:10>[Software System]</size>\n\nSistema para newsletters y notificaciones." <<ServiciodeEmail>> as ServiciodeEmail
+rectangle "==Almacenamiento Multimedia\n<size:10>[Software System]</size>\n\nServicio para guardar imágenes y archivos." <<AlmacenamientoMultimedia>> as AlmacenamientoMultimedia
+rectangle "==Servicio de Analytics\n<size:10>[Software System]</size>\n\nSistema para métricas de lectura y engagement." <<ServiciodeAnalytics>> as ServiciodeAnalytics
+person "==Autor\n<size:10>[Person]</size>\n\nUsuario que publica artículos y recibe comentarios." <<Autor>> as Autor
+person "==Lector\n<size:10>[Person]</size>\n\nUsuario que lee artículos y se suscribe." <<Lector>> as Lector
+
+rectangle "Plataforma de Publicación o Blogs\n<size:10>[Software System]</size>" <<PlataformadePublicaciónoBlogs>> {
+  rectangle "==API de Blogs\n<size:10>[Container: Node.js]</size>\n\nManeja publicaciones, comentarios y suscripciones." <<PlataformadePublicaciónoBlogs.APIdeBlogs>> as PlataformadePublicaciónoBlogs.APIdeBlogs
+  database "==Base de Datos\n<size:10>[Container: PostgreSQL]</size>\n\nAlmacena artículos, usuarios y comentarios." <<PlataformadePublicaciónoBlogs.BasedeDatos>> as PlataformadePublicaciónoBlogs.BasedeDatos
+  rectangle "==Aplicación Web\n<size:10>[Container: React]</size>\n\nInterfaz web para autores y lectores." <<PlataformadePublicaciónoBlogs.AplicaciónWeb>> as PlataformadePublicaciónoBlogs.AplicaciónWeb
+  rectangle "==Aplicación Móvil\n<size:10>[Container: React Native]</size>\n\nApp móvil para lectura." <<PlataformadePublicaciónoBlogs.AplicaciónMóvil>> as PlataformadePublicaciónoBlogs.AplicaciónMóvil
+  rectangle "==Lector Móvil\n<size:10>[Container: React Native Component]</size>\n\nInterfaz de lectura optimizada para móvil." <<PlataformadePublicaciónoBlogs.LectorMóvil>> as PlataformadePublicaciónoBlogs.LectorMóvil
+  rectangle "==Comentador Móvil\n<size:10>[Container: React Native Component]</size>\n\nPermite comentar desde móvil." <<PlataformadePublicaciónoBlogs.ComentadorMóvil>> as PlataformadePublicaciónoBlogs.ComentadorMóvil
+  rectangle "==Suscriptor Móvil\n<size:10>[Container: React Native Component]</size>\n\nGestiona suscripciones desde app." <<PlataformadePublicaciónoBlogs.SuscriptorMóvil>> as PlataformadePublicaciónoBlogs.SuscriptorMóvil
+  rectangle "==Guardador Offline\n<size:10>[Container: React Native Component]</size>\n\nGuarda artículos para lectura sin conexión." <<PlataformadePublicaciónoBlogs.GuardadorOffline>> as PlataformadePublicaciónoBlogs.GuardadorOffline
+}
+
+Autor .[#707070,thickness=2].> PlataformadePublicaciónoBlogs.AplicaciónWeb : "<color:#707070>Publica artículos"
+Lector .[#707070,thickness=2].> PlataformadePublicaciónoBlogs.AplicaciónMóvil : "<color:#707070>Lee artículos"
+PlataformadePublicaciónoBlogs.AplicaciónMóvil .[#707070,thickness=2].> PlataformadePublicaciónoBlogs.LectorMóvil : "<color:#707070>Lee artículo"
+PlataformadePublicaciónoBlogs.AplicaciónMóvil .[#707070,thickness=2].> PlataformadePublicaciónoBlogs.ComentadorMóvil : "<color:#707070>Comenta"
+PlataformadePublicaciónoBlogs.AplicaciónMóvil .[#707070,thickness=2].> PlataformadePublicaciónoBlogs.SuscriptorMóvil : "<color:#707070>Suscribe"
+PlataformadePublicaciónoBlogs.AplicaciónMóvil .[#707070,thickness=2].> PlataformadePublicaciónoBlogs.GuardadorOffline : "<color:#707070>Guarda offline"
+PlataformadePublicaciónoBlogs.LectorMóvil .[#707070,thickness=2].> PlataformadePublicaciónoBlogs.APIdeBlogs : "<color:#707070>Carga artículo"
+PlataformadePublicaciónoBlogs.ComentadorMóvil .[#707070,thickness=2].> PlataformadePublicaciónoBlogs.APIdeBlogs : "<color:#707070>Envía comentario"
+PlataformadePublicaciónoBlogs.SuscriptorMóvil .[#707070,thickness=2].> PlataformadePublicaciónoBlogs.APIdeBlogs : "<color:#707070>Gestiona suscripción"
+PlataformadePublicaciónoBlogs.GuardadorOffline .[#707070,thickness=2].> PlataformadePublicaciónoBlogs.APIdeBlogs : "<color:#707070>Descarga contenido"
+PlataformadePublicaciónoBlogs.AplicaciónWeb .[#707070,thickness=2].> PlataformadePublicaciónoBlogs.APIdeBlogs : "<color:#707070>Envía solicitudes"
+PlataformadePublicaciónoBlogs.APIdeBlogs .[#707070,thickness=2].> PlataformadePublicaciónoBlogs.BasedeDatos : "<color:#707070>Lee/escribe datos"
+PlataformadePublicaciónoBlogs.APIdeBlogs .[#707070,thickness=2].> ServiciodeEmail : "<color:#707070>Envía notificaciones"
+PlataformadePublicaciónoBlogs.APIdeBlogs .[#707070,thickness=2].> AlmacenamientoMultimedia : "<color:#707070>Almacena multimedia"
+PlataformadePublicaciónoBlogs.APIdeBlogs .[#707070,thickness=2].> ServiciodeAnalytics : "<color:#707070>Recopila métricas"
+@enduml

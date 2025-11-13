@@ -1,0 +1,141 @@
+@startuml
+set separator none
+title Plataforma de e-Learning - Containers
+
+left to right direction
+
+skinparam {
+  arrowFontSize 10
+  defaultTextAlignment center
+  wrapWidth 200
+  maxMessageSize 100
+}
+
+hide stereotype
+
+skinparam rectangle<<PlataformadeeLearning.APIdeeLearning>> {
+  BackgroundColor #438dd5
+  FontColor #ffffff
+  BorderColor #2e6295
+  shadowing false
+}
+skinparam rectangle<<AlmacenamientodeVideos>> {
+  BackgroundColor #999999
+  FontColor #ffffff
+  BorderColor #6b6b6b
+  shadowing false
+}
+skinparam rectangle<<PlataformadeeLearning.AplicaciónMóvil>> {
+  BackgroundColor #2e7d32
+  FontColor #ffffff
+  BorderColor #1b5e20
+  shadowing false
+}
+skinparam rectangle<<PlataformadeeLearning.AplicaciónWeb>> {
+  BackgroundColor #438dd5
+  FontColor #ffffff
+  BorderColor #2e6295
+  shadowing false
+}
+skinparam database<<PlataformadeeLearning.BasedeDatos>> {
+  BackgroundColor #438dd5
+  FontColor #ffffff
+  BorderColor #2e6295
+  shadowing false
+}
+skinparam rectangle<<PlataformadeeLearning.DescargadorOffline>> {
+  BackgroundColor #66bb6a
+  FontColor #000000
+  BorderColor #2e7d32
+  shadowing false
+}
+skinparam person<<Estudiante>> {
+  BackgroundColor #08427b
+  FontColor #ffffff
+  BorderColor #052e56
+  shadowing false
+}
+skinparam person<<Instructor>> {
+  BackgroundColor #08427b
+  FontColor #ffffff
+  BorderColor #052e56
+  shadowing false
+}
+skinparam rectangle<<PlataformadeeLearning.ListadeCursosMóvil>> {
+  BackgroundColor #66bb6a
+  FontColor #000000
+  BorderColor #2e7d32
+  shadowing false
+}
+skinparam rectangle<<MotordeEvaluaciones>> {
+  BackgroundColor #999999
+  FontColor #ffffff
+  BorderColor #6b6b6b
+  shadowing false
+}
+skinparam rectangle<<PasareladePago>> {
+  BackgroundColor #999999
+  FontColor #ffffff
+  BorderColor #6b6b6b
+  shadowing false
+}
+skinparam rectangle<<PlataformadeeLearning.ReproductordeVideoMóvil>> {
+  BackgroundColor #66bb6a
+  FontColor #000000
+  BorderColor #2e7d32
+  shadowing false
+}
+skinparam rectangle<<ServiciodeEmail>> {
+  BackgroundColor #999999
+  FontColor #ffffff
+  BorderColor #6b6b6b
+  shadowing false
+}
+skinparam rectangle<<PlataformadeeLearning.TomadordeQuizzesMóvil>> {
+  BackgroundColor #66bb6a
+  FontColor #000000
+  BorderColor #2e7d32
+  shadowing false
+}
+skinparam rectangle<<PlataformadeeLearning>> {
+  BorderColor #0b4884
+  FontColor #0b4884
+  shadowing false
+}
+
+rectangle "==Pasarela de Pago\n<size:10>[Software System]</size>\n\nSistema para procesar pagos de cursos." <<PasareladePago>> as PasareladePago
+rectangle "==Almacenamiento de Videos\n<size:10>[Software System]</size>\n\nServicio para guardar contenido educativo." <<AlmacenamientodeVideos>> as AlmacenamientodeVideos
+rectangle "==Servicio de Email\n<size:10>[Software System]</size>\n\nSistema para envío de certificados y notificaciones." <<ServiciodeEmail>> as ServiciodeEmail
+rectangle "==Motor de Evaluaciones\n<size:10>[Software System]</size>\n\nServicio para gestionar quizzes y exámenes." <<MotordeEvaluaciones>> as MotordeEvaluaciones
+person "==Estudiante\n<size:10>[Person]</size>\n\nUsuario que toma cursos, evaluaciones y obtiene certificados." <<Estudiante>> as Estudiante
+person "==Instructor\n<size:10>[Person]</size>\n\nUsuario que crea y administra cursos." <<Instructor>> as Instructor
+
+rectangle "Plataforma de e-Learning\n<size:10>[Software System]</size>" <<PlataformadeeLearning>> {
+  rectangle "==API de e-Learning\n<size:10>[Container: Node.js]</size>\n\nManeja cursos, evaluaciones y certificados." <<PlataformadeeLearning.APIdeeLearning>> as PlataformadeeLearning.APIdeeLearning
+  database "==Base de Datos\n<size:10>[Container: PostgreSQL]</size>\n\nAlmacena cursos, usuarios y progreso." <<PlataformadeeLearning.BasedeDatos>> as PlataformadeeLearning.BasedeDatos
+  rectangle "==Aplicación Web\n<size:10>[Container: React]</size>\n\nInterfaz web para estudiantes e instructores." <<PlataformadeeLearning.AplicaciónWeb>> as PlataformadeeLearning.AplicaciónWeb
+  rectangle "==Aplicación Móvil\n<size:10>[Container: React Native]</size>\n\nApp móvil para aprendizaje." <<PlataformadeeLearning.AplicaciónMóvil>> as PlataformadeeLearning.AplicaciónMóvil
+  rectangle "==Lista de Cursos Móvil\n<size:10>[Container: React Native Component]</size>\n\nMuestra cursos disponibles en móvil." <<PlataformadeeLearning.ListadeCursosMóvil>> as PlataformadeeLearning.ListadeCursosMóvil
+  rectangle "==Reproductor de Video Móvil\n<size:10>[Container: React Native Component]</size>\n\nReproduce contenido educativo en móvil." <<PlataformadeeLearning.ReproductordeVideoMóvil>> as PlataformadeeLearning.ReproductordeVideoMóvil
+  rectangle "==Tomador de Quizzes Móvil\n<size:10>[Container: React Native Component]</size>\n\nRealiza evaluaciones desde móvil." <<PlataformadeeLearning.TomadordeQuizzesMóvil>> as PlataformadeeLearning.TomadordeQuizzesMóvil
+  rectangle "==Descargador Offline\n<size:10>[Container: React Native Component]</size>\n\nDescarga contenido para aprendizaje sin conexión." <<PlataformadeeLearning.DescargadorOffline>> as PlataformadeeLearning.DescargadorOffline
+}
+
+Estudiante .[#707070,thickness=2].> PlataformadeeLearning.AplicaciónWeb : "<color:#707070>Toma cursos"
+Estudiante .[#707070,thickness=2].> PlataformadeeLearning.AplicaciónMóvil : "<color:#707070>Aprende móvil"
+Instructor .[#707070,thickness=2].> PlataformadeeLearning.AplicaciónWeb : "<color:#707070>Crea cursos"
+PlataformadeeLearning.AplicaciónMóvil .[#707070,thickness=2].> PlataformadeeLearning.ListadeCursosMóvil : "<color:#707070>Ve cursos"
+PlataformadeeLearning.AplicaciónMóvil .[#707070,thickness=2].> PlataformadeeLearning.ReproductordeVideoMóvil : "<color:#707070>Ve videos"
+PlataformadeeLearning.AplicaciónMóvil .[#707070,thickness=2].> PlataformadeeLearning.TomadordeQuizzesMóvil : "<color:#707070>Hace quizzes"
+PlataformadeeLearning.AplicaciónMóvil .[#707070,thickness=2].> PlataformadeeLearning.DescargadorOffline : "<color:#707070>Descarga contenido"
+PlataformadeeLearning.ListadeCursosMóvil .[#707070,thickness=2].> PlataformadeeLearning.APIdeeLearning : "<color:#707070>Carga cursos"
+PlataformadeeLearning.ReproductordeVideoMóvil .[#707070,thickness=2].> PlataformadeeLearning.APIdeeLearning : "<color:#707070>Solicita videos"
+PlataformadeeLearning.TomadordeQuizzesMóvil .[#707070,thickness=2].> PlataformadeeLearning.APIdeeLearning : "<color:#707070>Envía respuestas"
+PlataformadeeLearning.DescargadorOffline .[#707070,thickness=2].> PlataformadeeLearning.APIdeeLearning : "<color:#707070>Descarga contenido"
+PlataformadeeLearning.AplicaciónWeb .[#707070,thickness=2].> PlataformadeeLearning.APIdeeLearning : "<color:#707070>Envía solicitudes"
+PlataformadeeLearning.APIdeeLearning .[#707070,thickness=2].> PlataformadeeLearning.BasedeDatos : "<color:#707070>Lee/escribe datos"
+PlataformadeeLearning.APIdeeLearning .[#707070,thickness=2].> PasareladePago : "<color:#707070>Procesa pagos"
+PlataformadeeLearning.APIdeeLearning .[#707070,thickness=2].> AlmacenamientodeVideos : "<color:#707070>Entrega videos"
+PlataformadeeLearning.APIdeeLearning .[#707070,thickness=2].> ServiciodeEmail : "<color:#707070>Envía certificados"
+PlataformadeeLearning.APIdeeLearning .[#707070,thickness=2].> MotordeEvaluaciones : "<color:#707070>Gestiona evaluaciones"
+@enduml

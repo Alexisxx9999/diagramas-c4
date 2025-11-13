@@ -1,0 +1,57 @@
+@startuml
+set separator none
+title Marketplace - System Context
+
+left to right direction
+
+skinparam {
+  arrowFontSize 10
+  defaultTextAlignment center
+  wrapWidth 200
+  maxMessageSize 100
+}
+
+hide stereotype
+
+skinparam rectangle<<Marketplace>> {
+  BackgroundColor #1168bd
+  FontColor #ffffff
+  BorderColor #0b4884
+  shadowing false
+}
+skinparam rectangle<<MotordeBúsqueda>> {
+  BackgroundColor #999999
+  FontColor #ffffff
+  BorderColor #6b6b6b
+  shadowing false
+}
+skinparam rectangle<<PasareladePago>> {
+  BackgroundColor #999999
+  FontColor #ffffff
+  BorderColor #6b6b6b
+  shadowing false
+}
+skinparam rectangle<<ServiciodeEnvío>> {
+  BackgroundColor #999999
+  FontColor #ffffff
+  BorderColor #6b6b6b
+  shadowing false
+}
+skinparam person<<Usuario>> {
+  BackgroundColor #08427b
+  FontColor #ffffff
+  BorderColor #052e56
+  shadowing false
+}
+
+person "==Usuario\n<size:10>[Person]</size>\n\nPersona que puede actuar como comprador o vendedor en el marketplace" <<Usuario>> as Usuario
+rectangle "==Motor de Búsqueda\n<size:10>[Software System]</size>\n\nSistema para indexación y búsqueda de productos." <<MotordeBúsqueda>> as MotordeBúsqueda
+rectangle "==Pasarela de Pago\n<size:10>[Software System]</size>\n\nSistema externo para procesar pagos." <<PasareladePago>> as PasareladePago
+rectangle "==Servicio de Envío\n<size:10>[Software System]</size>\n\nSistema externo para gestionar entregas." <<ServiciodeEnvío>> as ServiciodeEnvío
+rectangle "==Marketplace\n<size:10>[Software System]</size>\n\nPortal donde distintos vendedores ofrecen productos y gestionan ventas a múltiples compradores." <<Marketplace>> as Marketplace
+
+Usuario .[#707070,thickness=2].> Marketplace : "<color:#707070>Busca, compra, ofrece y gestiona productos"
+Marketplace .[#707070,thickness=2].> MotordeBúsqueda : "<color:#707070>Indexa y busca productos"
+Marketplace .[#707070,thickness=2].> PasareladePago : "<color:#707070>Procesa pagos"
+Marketplace .[#707070,thickness=2].> ServiciodeEnvío : "<color:#707070>Coordina envíos"
+@enduml

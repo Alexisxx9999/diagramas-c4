@@ -1,0 +1,132 @@
+@startuml
+set separator none
+title Gestión de flotas - Containers
+
+left to right direction
+
+skinparam {
+  arrowFontSize 10
+  defaultTextAlignment center
+  wrapWidth 200
+  maxMessageSize 100
+}
+
+hide stereotype
+
+skinparam rectangle<<Gestióndeflotas.APIdeFlota>> {
+  BackgroundColor #438dd5
+  FontColor #ffffff
+  BorderColor #2e6295
+  shadowing false
+}
+skinparam rectangle<<Gestióndeflotas.AppdeConductor>> {
+  BackgroundColor #2e7d32
+  FontColor #ffffff
+  BorderColor #1b5e20
+  shadowing false
+}
+skinparam database<<Gestióndeflotas.BasedeDatos>> {
+  BackgroundColor #438dd5
+  FontColor #ffffff
+  BorderColor #2e6295
+  shadowing false
+}
+skinparam person<<Conductor>> {
+  BackgroundColor #08427b
+  FontColor #ffffff
+  BorderColor #052e56
+  shadowing false
+}
+skinparam person<<GestordeFlota>> {
+  BackgroundColor #08427b
+  FontColor #ffffff
+  BorderColor #052e56
+  shadowing false
+}
+skinparam rectangle<<Gestióndeflotas.PaneldeControl>> {
+  BackgroundColor #438dd5
+  FontColor #ffffff
+  BorderColor #2e6295
+  shadowing false
+}
+skinparam rectangle<<Gestióndeflotas.RegistradordeCombustible>> {
+  BackgroundColor #66bb6a
+  FontColor #000000
+  BorderColor #2e7d32
+  shadowing false
+}
+skinparam rectangle<<Gestióndeflotas.ReportadordeEstado>> {
+  BackgroundColor #66bb6a
+  FontColor #000000
+  BorderColor #2e7d32
+  shadowing false
+}
+skinparam rectangle<<Gestióndeflotas.ReportadordeIncidentes>> {
+  BackgroundColor #66bb6a
+  FontColor #000000
+  BorderColor #2e7d32
+  shadowing false
+}
+skinparam rectangle<<ServicioGPS>> {
+  BackgroundColor #999999
+  FontColor #ffffff
+  BorderColor #6b6b6b
+  shadowing false
+}
+skinparam rectangle<<ServiciodeMapas>> {
+  BackgroundColor #999999
+  FontColor #ffffff
+  BorderColor #6b6b6b
+  shadowing false
+}
+skinparam rectangle<<SistemadeMantenimiento>> {
+  BackgroundColor #999999
+  FontColor #ffffff
+  BorderColor #6b6b6b
+  shadowing false
+}
+skinparam rectangle<<Gestióndeflotas.VisordeRuta>> {
+  BackgroundColor #66bb6a
+  FontColor #000000
+  BorderColor #2e7d32
+  shadowing false
+}
+skinparam rectangle<<Gestióndeflotas>> {
+  BorderColor #0b4884
+  FontColor #0b4884
+  shadowing false
+}
+
+rectangle "==Servicio GPS\n<size:10>[Software System]</size>\n\nSistema para rastreo en tiempo real de vehículos." <<ServicioGPS>> as ServicioGPS
+rectangle "==Servicio de Mapas\n<size:10>[Software System]</size>\n\nSistema para planificación de rutas." <<ServiciodeMapas>> as ServiciodeMapas
+rectangle "==Sistema de Mantenimiento\n<size:10>[Software System]</size>\n\nPlataforma externa para gestión de reparaciones." <<SistemadeMantenimiento>> as SistemadeMantenimiento
+person "==Gestor de Flota\n<size:10>[Person]</size>\n\nUsuario que administra vehículos y rutas." <<GestordeFlota>> as GestordeFlota
+person "==Conductor\n<size:10>[Person]</size>\n\nUsuario que opera vehículos." <<Conductor>> as Conductor
+
+rectangle "Gestión de flotas\n<size:10>[Software System]</size>" <<Gestióndeflotas>> {
+  rectangle "==API de Flota\n<size:10>[Container: Node.js]</size>\n\nManeja datos de vehículos y rutas." <<Gestióndeflotas.APIdeFlota>> as Gestióndeflotas.APIdeFlota
+  database "==Base de Datos\n<size:10>[Container: PostgreSQL]</size>\n\nAlmacena información de flota." <<Gestióndeflotas.BasedeDatos>> as Gestióndeflotas.BasedeDatos
+  rectangle "==Panel de Control\n<size:10>[Container: React]</size>\n\nInterfaz web para gestión de flota." <<Gestióndeflotas.PaneldeControl>> as Gestióndeflotas.PaneldeControl
+  rectangle "==App de Conductor\n<size:10>[Container: React Native]</size>\n\nInterfaz móvil para conductores." <<Gestióndeflotas.AppdeConductor>> as Gestióndeflotas.AppdeConductor
+  rectangle "==Visor de Ruta\n<size:10>[Container: React Native Component]</size>\n\nMuestra ruta asignada en mapa." <<Gestióndeflotas.VisordeRuta>> as Gestióndeflotas.VisordeRuta
+  rectangle "==Reportador de Estado\n<size:10>[Container: React Native Component]</size>\n\nPermite actualizar estado del viaje." <<Gestióndeflotas.ReportadordeEstado>> as Gestióndeflotas.ReportadordeEstado
+  rectangle "==Registrador de Combustible\n<size:10>[Container: React Native Component]</size>\n\nRegistra consumo de combustible." <<Gestióndeflotas.RegistradordeCombustible>> as Gestióndeflotas.RegistradordeCombustible
+  rectangle "==Reportador de Incidentes\n<size:10>[Container: React Native Component]</size>\n\nPermite reportar problemas." <<Gestióndeflotas.ReportadordeIncidentes>> as Gestióndeflotas.ReportadordeIncidentes
+}
+
+GestordeFlota .[#707070,thickness=2].> Gestióndeflotas.PaneldeControl : "<color:#707070>Gestiona flota"
+Conductor .[#707070,thickness=2].> Gestióndeflotas.AppdeConductor : "<color:#707070>Reporta estado"
+Gestióndeflotas.AppdeConductor .[#707070,thickness=2].> Gestióndeflotas.VisordeRuta : "<color:#707070>Ve ruta"
+Gestióndeflotas.AppdeConductor .[#707070,thickness=2].> Gestióndeflotas.ReportadordeEstado : "<color:#707070>Actualiza estado"
+Gestióndeflotas.AppdeConductor .[#707070,thickness=2].> Gestióndeflotas.RegistradordeCombustible : "<color:#707070>Registra combustible"
+Gestióndeflotas.AppdeConductor .[#707070,thickness=2].> Gestióndeflotas.ReportadordeIncidentes : "<color:#707070>Reporta incidente"
+Gestióndeflotas.VisordeRuta .[#707070,thickness=2].> Gestióndeflotas.APIdeFlota : "<color:#707070>Carga ruta"
+Gestióndeflotas.ReportadordeEstado .[#707070,thickness=2].> Gestióndeflotas.APIdeFlota : "<color:#707070>Envía actualización"
+Gestióndeflotas.RegistradordeCombustible .[#707070,thickness=2].> Gestióndeflotas.APIdeFlota : "<color:#707070>Guarda consumo"
+Gestióndeflotas.ReportadordeIncidentes .[#707070,thickness=2].> Gestióndeflotas.APIdeFlota : "<color:#707070>Reporta problema"
+Gestióndeflotas.PaneldeControl .[#707070,thickness=2].> Gestióndeflotas.APIdeFlota : "<color:#707070>Envía solicitudes"
+Gestióndeflotas.APIdeFlota .[#707070,thickness=2].> Gestióndeflotas.BasedeDatos : "<color:#707070>Lee/escribe datos"
+Gestióndeflotas.APIdeFlota .[#707070,thickness=2].> ServicioGPS : "<color:#707070>Obtiene ubicación"
+Gestióndeflotas.APIdeFlota .[#707070,thickness=2].> ServiciodeMapas : "<color:#707070>Planifica rutas"
+Gestióndeflotas.APIdeFlota .[#707070,thickness=2].> SistemadeMantenimiento : "<color:#707070>Programa mantenimiento"
+@enduml

@@ -1,0 +1,126 @@
+@startuml
+set separator none
+title Sistema de Suscripciones - Containers
+
+left to right direction
+
+skinparam {
+  arrowFontSize 10
+  defaultTextAlignment center
+  wrapWidth 200
+  maxMessageSize 100
+}
+
+hide stereotype
+
+skinparam rectangle<<SistemadeSuscripciones.APIdeSuscripciones>> {
+  BackgroundColor #438dd5
+  FontColor #ffffff
+  BorderColor #2e6295
+  shadowing false
+}
+skinparam rectangle<<SistemadeSuscripciones.AplicaciónMóvil>> {
+  BackgroundColor #2e7d32
+  FontColor #ffffff
+  BorderColor #1b5e20
+  shadowing false
+}
+skinparam rectangle<<SistemadeSuscripciones.AplicaciónWeb>> {
+  BackgroundColor #438dd5
+  FontColor #ffffff
+  BorderColor #2e6295
+  shadowing false
+}
+skinparam database<<SistemadeSuscripciones.BasedeDatos>> {
+  BackgroundColor #438dd5
+  FontColor #ffffff
+  BorderColor #2e6295
+  shadowing false
+}
+skinparam rectangle<<SistemadeSuscripciones.GestordeDescargas>> {
+  BackgroundColor #66bb6a
+  FontColor #000000
+  BorderColor #2e7d32
+  shadowing false
+}
+skinparam rectangle<<SistemadeSuscripciones.GestordeSuscripción>> {
+  BackgroundColor #66bb6a
+  FontColor #000000
+  BorderColor #2e7d32
+  shadowing false
+}
+skinparam rectangle<<SistemadeSuscripciones.NavegadordeContenido>> {
+  BackgroundColor #66bb6a
+  FontColor #000000
+  BorderColor #2e7d32
+  shadowing false
+}
+skinparam rectangle<<SistemadeSuscripciones.NotificacionesPush>> {
+  BackgroundColor #66bb6a
+  FontColor #000000
+  BorderColor #2e7d32
+  shadowing false
+}
+skinparam rectangle<<PasareladePago>> {
+  BackgroundColor #999999
+  FontColor #ffffff
+  BorderColor #6b6b6b
+  shadowing false
+}
+skinparam rectangle<<SistemadeSuscripciones.ReproductorOffline>> {
+  BackgroundColor #66bb6a
+  FontColor #000000
+  BorderColor #2e7d32
+  shadowing false
+}
+skinparam rectangle<<SistemadeEntregadeContenido>> {
+  BackgroundColor #999999
+  FontColor #ffffff
+  BorderColor #6b6b6b
+  shadowing false
+}
+skinparam person<<Suscriptor>> {
+  BackgroundColor #08427b
+  FontColor #ffffff
+  BorderColor #052e56
+  shadowing false
+}
+skinparam rectangle<<SistemadeSuscripciones>> {
+  BorderColor #0b4884
+  FontColor #0b4884
+  shadowing false
+}
+
+person "==Suscriptor\n<size:10>[Person]</size>\n\nUsuario que paga periódicamente por acceso a servicios o productos exclusivos." <<Suscriptor>> as Suscriptor
+rectangle "==Pasarela de Pago\n<size:10>[Software System]</size>\n\nSistema externo para procesar pagos recurrentes." <<PasareladePago>> as PasareladePago
+rectangle "==Sistema de Entrega de Contenido\n<size:10>[Software System]</size>\n\nSirve contenido exclusivo a suscriptores." <<SistemadeEntregadeContenido>> as SistemadeEntregadeContenido
+
+rectangle "Sistema de Suscripciones\n<size:10>[Software System]</size>" <<SistemadeSuscripciones>> {
+  rectangle "==API de Suscripciones\n<size:10>[Container: Node.js]</size>\n\nManeja lógica de negocio, autenticación y pagos." <<SistemadeSuscripciones.APIdeSuscripciones>> as SistemadeSuscripciones.APIdeSuscripciones
+  database "==Base de Datos\n<size:10>[Container: PostgreSQL]</size>\n\nAlmacena usuarios, suscripciones y contenido." <<SistemadeSuscripciones.BasedeDatos>> as SistemadeSuscripciones.BasedeDatos
+  rectangle "==Aplicación Web\n<size:10>[Container: React]</size>\n\nInterfaz web para gestión de suscripciones." <<SistemadeSuscripciones.AplicaciónWeb>> as SistemadeSuscripciones.AplicaciónWeb
+  rectangle "==Aplicación Móvil\n<size:10>[Container: React Native]</size>\n\nApp móvil para acceso al contenido." <<SistemadeSuscripciones.AplicaciónMóvil>> as SistemadeSuscripciones.AplicaciónMóvil
+  rectangle "==Navegador de Contenido\n<size:10>[Container: React Native Component]</size>\n\nPermite explorar catálogo de contenido disponible." <<SistemadeSuscripciones.NavegadordeContenido>> as SistemadeSuscripciones.NavegadordeContenido
+  rectangle "==Gestor de Suscripción\n<size:10>[Container: React Native Component]</size>\n\nManeja renovación y cancelación desde móvil." <<SistemadeSuscripciones.GestordeSuscripción>> as SistemadeSuscripciones.GestordeSuscripción
+  rectangle "==Reproductor Offline\n<size:10>[Container: React Native Component]</size>\n\nPermite reproducción sin conexión." <<SistemadeSuscripciones.ReproductorOffline>> as SistemadeSuscripciones.ReproductorOffline
+  rectangle "==Notificaciones Push\n<size:10>[Container: React Native Component]</size>\n\nEnvía alertas de renovaciones y contenido nuevo." <<SistemadeSuscripciones.NotificacionesPush>> as SistemadeSuscripciones.NotificacionesPush
+  rectangle "==Gestor de Descargas\n<size:10>[Container: React Native Component]</size>\n\nPermite descargar contenido para offline." <<SistemadeSuscripciones.GestordeDescargas>> as SistemadeSuscripciones.GestordeDescargas
+}
+
+Suscriptor .[#707070,thickness=2].> SistemadeSuscripciones.AplicaciónWeb : "<color:#707070>Gestiona suscripción"
+Suscriptor .[#707070,thickness=2].> SistemadeSuscripciones.AplicaciónMóvil : "<color:#707070>Accede a contenido"
+SistemadeSuscripciones.AplicaciónWeb .[#707070,thickness=2].> SistemadeSuscripciones.APIdeSuscripciones : "<color:#707070>Envía solicitudes"
+SistemadeSuscripciones.AplicaciónMóvil .[#707070,thickness=2].> SistemadeSuscripciones.NavegadordeContenido : "<color:#707070>Explora contenido"
+SistemadeSuscripciones.AplicaciónMóvil .[#707070,thickness=2].> SistemadeSuscripciones.GestordeSuscripción : "<color:#707070>Gestiona suscripción"
+SistemadeSuscripciones.AplicaciónMóvil .[#707070,thickness=2].> SistemadeSuscripciones.ReproductorOffline : "<color:#707070>Reproduce offline"
+SistemadeSuscripciones.AplicaciónMóvil .[#707070,thickness=2].> SistemadeSuscripciones.NotificacionesPush : "<color:#707070>Recibe notificaciones"
+SistemadeSuscripciones.AplicaciónMóvil .[#707070,thickness=2].> SistemadeSuscripciones.GestordeDescargas : "<color:#707070>Descarga contenido"
+SistemadeSuscripciones.NavegadordeContenido .[#707070,thickness=2].> SistemadeSuscripciones.APIdeSuscripciones : "<color:#707070>Solicita contenido"
+SistemadeSuscripciones.GestordeSuscripción .[#707070,thickness=2].> SistemadeSuscripciones.APIdeSuscripciones : "<color:#707070>Gestiona suscripción"
+SistemadeSuscripciones.ReproductorOffline .[#707070,thickness=2].> SistemadeSuscripciones.APIdeSuscripciones : "<color:#707070>Verifica acceso"
+SistemadeSuscripciones.NotificacionesPush .[#707070,thickness=2].> SistemadeSuscripciones.APIdeSuscripciones : "<color:#707070>Registra dispositivo"
+SistemadeSuscripciones.GestordeDescargas .[#707070,thickness=2].> SistemadeSuscripciones.APIdeSuscripciones : "<color:#707070>Descarga contenido"
+SistemadeSuscripciones.APIdeSuscripciones .[#707070,thickness=2].> SistemadeSuscripciones.BasedeDatos : "<color:#707070>Lee/escribe datos"
+SistemadeSuscripciones.APIdeSuscripciones .[#707070,thickness=2].> PasareladePago : "<color:#707070>Procesa pagos"
+SistemadeSuscripciones.APIdeSuscripciones .[#707070,thickness=2].> SistemadeEntregadeContenido : "<color:#707070>Entrega contenido"
+@enduml

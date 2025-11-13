@@ -1,0 +1,90 @@
+@startuml
+set separator none
+title Marketplace - Containers
+
+left to right direction
+
+skinparam {
+  arrowFontSize 10
+  defaultTextAlignment center
+  wrapWidth 200
+  maxMessageSize 100
+}
+
+hide stereotype
+
+skinparam rectangle<<Marketplace.APIGateway>> {
+  BackgroundColor #438dd5
+  FontColor #ffffff
+  BorderColor #2e6295
+  shadowing false
+}
+skinparam rectangle<<Marketplace.AplicaciónWeb>> {
+  BackgroundColor #438dd5
+  FontColor #ffffff
+  BorderColor #2e6295
+  shadowing false
+}
+skinparam database<<Marketplace.BasedeDatos>> {
+  BackgroundColor #438dd5
+  FontColor #ffffff
+  BorderColor #2e6295
+  shadowing false
+}
+skinparam rectangle<<PasareladePago>> {
+  BackgroundColor #999999
+  FontColor #ffffff
+  BorderColor #6b6b6b
+  shadowing false
+}
+skinparam rectangle<<ServiciodeEnvío>> {
+  BackgroundColor #999999
+  FontColor #ffffff
+  BorderColor #6b6b6b
+  shadowing false
+}
+skinparam rectangle<<Marketplace.ServiciodePedidos>> {
+  BackgroundColor #438dd5
+  FontColor #ffffff
+  BorderColor #2e6295
+  shadowing false
+}
+skinparam rectangle<<Marketplace.ServiciodeProductos>> {
+  BackgroundColor #438dd5
+  FontColor #ffffff
+  BorderColor #2e6295
+  shadowing false
+}
+skinparam person<<Usuario>> {
+  BackgroundColor #08427b
+  FontColor #ffffff
+  BorderColor #052e56
+  shadowing false
+}
+skinparam rectangle<<Marketplace>> {
+  BorderColor #0b4884
+  FontColor #0b4884
+  shadowing false
+}
+
+rectangle "==Pasarela de Pago\n<size:10>[Software System]</size>\n\nSistema externo para procesar pagos." <<PasareladePago>> as PasareladePago
+person "==Usuario\n<size:10>[Person]</size>\n\nPersona que puede actuar como comprador o vendedor en el marketplace" <<Usuario>> as Usuario
+rectangle "==Servicio de Envío\n<size:10>[Software System]</size>\n\nSistema externo para gestionar entregas." <<ServiciodeEnvío>> as ServiciodeEnvío
+
+rectangle "Marketplace\n<size:10>[Software System]</size>" <<Marketplace>> {
+  rectangle "==Aplicación Web\n<size:10>[Container: React/Next.js]</size>\n\nInterfaz de usuario del marketplace" <<Marketplace.AplicaciónWeb>> as Marketplace.AplicaciónWeb
+  rectangle "==API Gateway\n<size:10>[Container: Node.js/Express]</size>\n\nPunto de entrada para todas las peticiones" <<Marketplace.APIGateway>> as Marketplace.APIGateway
+  rectangle "==Servicio de Productos\n<size:10>[Container: Java/Spring Boot]</size>\n\nGestiona el catálogo de productos" <<Marketplace.ServiciodeProductos>> as Marketplace.ServiciodeProductos
+  rectangle "==Servicio de Pedidos\n<size:10>[Container: Java/Spring Boot]</size>\n\nGestiona las órdenes de compra" <<Marketplace.ServiciodePedidos>> as Marketplace.ServiciodePedidos
+  database "==Base de Datos\n<size:10>[Container: PostgreSQL]</size>\n\nAlmacena información de productos, usuarios y pedidos" <<Marketplace.BasedeDatos>> as Marketplace.BasedeDatos
+}
+
+Usuario .[#707070,thickness=2].> Marketplace.AplicaciónWeb : "<color:#707070>Usa\n<color:#707070><size:8>[HTTPS]</size>"
+Marketplace.AplicaciónWeb .[#707070,thickness=2].> Marketplace.APIGateway : "<color:#707070>Realiza llamadas API\n<color:#707070><size:8>[JSON/HTTPS]</size>"
+Marketplace.APIGateway .[#707070,thickness=2].> Marketplace.ServiciodeProductos : "<color:#707070>Consulta/actualiza productos"
+Marketplace.APIGateway .[#707070,thickness=2].> Marketplace.ServiciodePedidos : "<color:#707070>Crea/consulta pedidos"
+Marketplace.ServiciodeProductos .[#707070,thickness=2].> Marketplace.BasedeDatos : "<color:#707070>Lee/escribe\n<color:#707070><size:8>[JDBC]</size>"
+Marketplace.ServiciodePedidos .[#707070,thickness=2].> Marketplace.BasedeDatos : "<color:#707070>Lee/escribe\n<color:#707070><size:8>[JDBC]</size>"
+Marketplace.ServiciodePedidos .[#707070,thickness=2].> PasareladePago : "<color:#707070>Procesa pagos\n<color:#707070><size:8>[REST API]</size>"
+Marketplace.ServiciodePedidos .[#707070,thickness=2].> ServiciodeEnvío : "<color:#707070>Coordina envíos\n<color:#707070><size:8>[REST API]</size>"
+@enduml

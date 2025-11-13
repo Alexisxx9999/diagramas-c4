@@ -1,0 +1,57 @@
+@startuml
+set separator none
+title Red Social de Microblogging - System Context
+
+left to right direction
+
+skinparam {
+  arrowFontSize 10
+  defaultTextAlignment center
+  wrapWidth 200
+  maxMessageSize 100
+}
+
+hide stereotype
+
+skinparam rectangle<<AlmacenamientoMultimedia>> {
+  BackgroundColor #999999
+  FontColor #ffffff
+  BorderColor #6b6b6b
+  shadowing false
+}
+skinparam rectangle<<RedSocialdeMicroblogging>> {
+  BackgroundColor #1168bd
+  FontColor #ffffff
+  BorderColor #0b4884
+  shadowing false
+}
+skinparam rectangle<<ServiciodeNotificaciones>> {
+  BackgroundColor #999999
+  FontColor #ffffff
+  BorderColor #6b6b6b
+  shadowing false
+}
+skinparam rectangle<<SistemadeCache>> {
+  BackgroundColor #999999
+  FontColor #ffffff
+  BorderColor #6b6b6b
+  shadowing false
+}
+skinparam person<<Usuario>> {
+  BackgroundColor #08427b
+  FontColor #ffffff
+  BorderColor #052e56
+  shadowing false
+}
+
+person "==Usuario\n<size:10>[Person]</size>\n\nUsuario que publica mensajes cortos, sigue a otros y reacciona a contenidos." <<Usuario>> as Usuario
+rectangle "==Red Social de Microblogging\n<size:10>[Software System]</size>\n\nRed para publicar mensajes cortos, seguir a otros usuarios y reaccionar a contenidos." <<RedSocialdeMicroblogging>> as RedSocialdeMicroblogging
+rectangle "==Servicio de Notificaciones\n<size:10>[Software System]</size>\n\nSistema para enviar notificaciones push y email." <<ServiciodeNotificaciones>> as ServiciodeNotificaciones
+rectangle "==Almacenamiento Multimedia\n<size:10>[Software System]</size>\n\nServicio para guardar imágenes y videos adjuntos." <<AlmacenamientoMultimedia>> as AlmacenamientoMultimedia
+rectangle "==Sistema de Cache\n<size:10>[Software System]</size>\n\nAlmacena datos temporales para rendimiento." <<SistemadeCache>> as SistemadeCache
+
+Usuario .[#707070,thickness=2].> RedSocialdeMicroblogging : "<color:#707070>Publica, sigue y reacciona"
+RedSocialdeMicroblogging .[#707070,thickness=2].> ServiciodeNotificaciones : "<color:#707070>Envía notificaciones"
+RedSocialdeMicroblogging .[#707070,thickness=2].> AlmacenamientoMultimedia : "<color:#707070>Almacena multimedia"
+RedSocialdeMicroblogging .[#707070,thickness=2].> SistemadeCache : "<color:#707070>Cache de datos"
+@enduml

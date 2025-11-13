@@ -1,0 +1,116 @@
+@startuml
+set separator none
+title Alquiler de micromovilidad - Containers
+
+left to right direction
+
+skinparam {
+  arrowFontSize 10
+  defaultTextAlignment center
+  wrapWidth 200
+  maxMessageSize 100
+}
+
+hide stereotype
+
+skinparam rectangle<<Alquilerdemicromovilidad.APIdeAlquiler>> {
+  BackgroundColor #438dd5
+  FontColor #ffffff
+  BorderColor #2e6295
+  shadowing false
+}
+skinparam rectangle<<Alquilerdemicromovilidad.AplicaciónMóvil>> {
+  BackgroundColor #2e7d32
+  FontColor #ffffff
+  BorderColor #1b5e20
+  shadowing false
+}
+skinparam database<<Alquilerdemicromovilidad.BasedeDatos>> {
+  BackgroundColor #438dd5
+  FontColor #ffffff
+  BorderColor #2e6295
+  shadowing false
+}
+skinparam rectangle<<Alquilerdemicromovilidad.BuscadordeVehículos>> {
+  BackgroundColor #66bb6a
+  FontColor #000000
+  BorderColor #2e7d32
+  shadowing false
+}
+skinparam rectangle<<Alquilerdemicromovilidad.Desbloqueador>> {
+  BackgroundColor #66bb6a
+  FontColor #000000
+  BorderColor #2e7d32
+  shadowing false
+}
+skinparam rectangle<<Alquilerdemicromovilidad.ManejadordePagos>> {
+  BackgroundColor #66bb6a
+  FontColor #000000
+  BorderColor #2e7d32
+  shadowing false
+}
+skinparam rectangle<<PasareladePago>> {
+  BackgroundColor #999999
+  FontColor #ffffff
+  BorderColor #6b6b6b
+  shadowing false
+}
+skinparam rectangle<<PlataformaIoT>> {
+  BackgroundColor #999999
+  FontColor #ffffff
+  BorderColor #6b6b6b
+  shadowing false
+}
+skinparam rectangle<<Alquilerdemicromovilidad.RastreadordeViaje>> {
+  BackgroundColor #66bb6a
+  FontColor #000000
+  BorderColor #2e7d32
+  shadowing false
+}
+skinparam rectangle<<ServiciodeMapas>> {
+  BackgroundColor #999999
+  FontColor #ffffff
+  BorderColor #6b6b6b
+  shadowing false
+}
+skinparam person<<Usuario>> {
+  BackgroundColor #08427b
+  FontColor #ffffff
+  BorderColor #052e56
+  shadowing false
+}
+skinparam rectangle<<Alquilerdemicromovilidad>> {
+  BorderColor #0b4884
+  FontColor #0b4884
+  shadowing false
+}
+
+rectangle "==Servicio de Mapas\n<size:10>[Software System]</size>\n\nSistema para ubicación de vehículos." <<ServiciodeMapas>> as ServiciodeMapas
+person "==Usuario\n<size:10>[Person]</size>\n\nUsuario que alquila bicicletas o scooters eléctricos." <<Usuario>> as Usuario
+rectangle "==Plataforma IoT\n<size:10>[Software System]</size>\n\nSistema para control remoto de vehículos." <<PlataformaIoT>> as PlataformaIoT
+rectangle "==Pasarela de Pago\n<size:10>[Software System]</size>\n\nSistema para procesar pagos de alquileres." <<PasareladePago>> as PasareladePago
+
+rectangle "Alquiler de micromovilidad\n<size:10>[Software System]</size>" <<Alquilerdemicromovilidad>> {
+  rectangle "==Aplicación Móvil\n<size:10>[Container: React Native]</size>\n\nApp para alquilar vehículos." <<Alquilerdemicromovilidad.AplicaciónMóvil>> as Alquilerdemicromovilidad.AplicaciónMóvil
+  rectangle "==Buscador de Vehículos\n<size:10>[Container: React Native Component]</size>\n\nMuestra vehículos disponibles en mapa." <<Alquilerdemicromovilidad.BuscadordeVehículos>> as Alquilerdemicromovilidad.BuscadordeVehículos
+  rectangle "==Desbloqueador\n<size:10>[Container: React Native Component]</size>\n\nPermite desbloquear vehículo con QR." <<Alquilerdemicromovilidad.Desbloqueador>> as Alquilerdemicromovilidad.Desbloqueador
+  rectangle "==Rastreador de Viaje\n<size:10>[Container: React Native Component]</size>\n\nMuestra tiempo y costo del viaje." <<Alquilerdemicromovilidad.RastreadordeViaje>> as Alquilerdemicromovilidad.RastreadordeViaje
+  rectangle "==Manejador de Pagos\n<size:10>[Container: React Native Component]</size>\n\nProcesa pagos al finalizar." <<Alquilerdemicromovilidad.ManejadordePagos>> as Alquilerdemicromovilidad.ManejadordePagos
+  rectangle "==API de Alquiler\n<size:10>[Container: Node.js]</size>\n\nManeja reservas y pagos." <<Alquilerdemicromovilidad.APIdeAlquiler>> as Alquilerdemicromovilidad.APIdeAlquiler
+  database "==Base de Datos\n<size:10>[Container: PostgreSQL]</size>\n\nAlmacena usuarios y vehículos." <<Alquilerdemicromovilidad.BasedeDatos>> as Alquilerdemicromovilidad.BasedeDatos
+}
+
+Usuario .[#707070,thickness=2].> Alquilerdemicromovilidad.AplicaciónMóvil : "<color:#707070>Alquila vehículos"
+Alquilerdemicromovilidad.AplicaciónMóvil .[#707070,thickness=2].> Alquilerdemicromovilidad.BuscadordeVehículos : "<color:#707070>Busca vehículos"
+Alquilerdemicromovilidad.AplicaciónMóvil .[#707070,thickness=2].> Alquilerdemicromovilidad.Desbloqueador : "<color:#707070>Desbloquea"
+Alquilerdemicromovilidad.AplicaciónMóvil .[#707070,thickness=2].> Alquilerdemicromovilidad.RastreadordeViaje : "<color:#707070>Rastrea viaje"
+Alquilerdemicromovilidad.AplicaciónMóvil .[#707070,thickness=2].> Alquilerdemicromovilidad.ManejadordePagos : "<color:#707070>Paga"
+Alquilerdemicromovilidad.BuscadordeVehículos .[#707070,thickness=2].> Alquilerdemicromovilidad.APIdeAlquiler : "<color:#707070>Consulta disponibilidad"
+Alquilerdemicromovilidad.Desbloqueador .[#707070,thickness=2].> Alquilerdemicromovilidad.APIdeAlquiler : "<color:#707070>Desbloquea vehículo"
+Alquilerdemicromovilidad.RastreadordeViaje .[#707070,thickness=2].> Alquilerdemicromovilidad.APIdeAlquiler : "<color:#707070>Actualiza estado"
+Alquilerdemicromovilidad.ManejadordePagos .[#707070,thickness=2].> Alquilerdemicromovilidad.APIdeAlquiler : "<color:#707070>Procesa pago"
+Alquilerdemicromovilidad.APIdeAlquiler .[#707070,thickness=2].> Alquilerdemicromovilidad.BasedeDatos : "<color:#707070>Lee/escribe datos"
+Alquilerdemicromovilidad.APIdeAlquiler .[#707070,thickness=2].> PasareladePago : "<color:#707070>Procesa pagos"
+Alquilerdemicromovilidad.APIdeAlquiler .[#707070,thickness=2].> ServiciodeMapas : "<color:#707070>Muestra mapas"
+Alquilerdemicromovilidad.APIdeAlquiler .[#707070,thickness=2].> PlataformaIoT : "<color:#707070>Controla dispositivos"
+@enduml

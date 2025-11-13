@@ -1,0 +1,134 @@
+@startuml
+set separator none
+title Red Social Visual - Containers
+
+left to right direction
+
+skinparam {
+  arrowFontSize 10
+  defaultTextAlignment center
+  wrapWidth 200
+  maxMessageSize 100
+}
+
+hide stereotype
+
+skinparam rectangle<<RedSocialVisual.APIdelaRedSocial>> {
+  BackgroundColor #438dd5
+  FontColor #ffffff
+  BorderColor #2e6295
+  shadowing false
+}
+skinparam rectangle<<AlmacenamientoMultimedia>> {
+  BackgroundColor #999999
+  FontColor #ffffff
+  BorderColor #6b6b6b
+  shadowing false
+}
+skinparam rectangle<<RedSocialVisual.AplicaciónMóvil>> {
+  BackgroundColor #2e7d32
+  FontColor #ffffff
+  BorderColor #1b5e20
+  shadowing false
+}
+skinparam rectangle<<RedSocialVisual.AplicaciónWeb>> {
+  BackgroundColor #438dd5
+  FontColor #ffffff
+  BorderColor #2e6295
+  shadowing false
+}
+skinparam database<<RedSocialVisual.BasedeDatos>> {
+  BackgroundColor #438dd5
+  FontColor #ffffff
+  BorderColor #2e6295
+  shadowing false
+}
+skinparam rectangle<<CDN>> {
+  BackgroundColor #999999
+  FontColor #ffffff
+  BorderColor #6b6b6b
+  shadowing false
+}
+skinparam rectangle<<RedSocialVisual.CapturadeCámara>> {
+  BackgroundColor #66bb6a
+  FontColor #000000
+  BorderColor #2e7d32
+  shadowing false
+}
+skinparam rectangle<<RedSocialVisual.CreadordeStories>> {
+  BackgroundColor #66bb6a
+  FontColor #000000
+  BorderColor #2e7d32
+  shadowing false
+}
+skinparam rectangle<<RedSocialVisual.FiltrosMultimedia>> {
+  BackgroundColor #66bb6a
+  FontColor #000000
+  BorderColor #2e7d32
+  shadowing false
+}
+skinparam rectangle<<ProcesadordeImágenes>> {
+  BackgroundColor #999999
+  FontColor #ffffff
+  BorderColor #6b6b6b
+  shadowing false
+}
+skinparam rectangle<<ServiciodeNotificaciones>> {
+  BackgroundColor #999999
+  FontColor #ffffff
+  BorderColor #6b6b6b
+  shadowing false
+}
+skinparam rectangle<<RedSocialVisual.TransmisorenVivo>> {
+  BackgroundColor #66bb6a
+  FontColor #000000
+  BorderColor #2e7d32
+  shadowing false
+}
+skinparam person<<Usuario>> {
+  BackgroundColor #08427b
+  FontColor #ffffff
+  BorderColor #052e56
+  shadowing false
+}
+skinparam rectangle<<RedSocialVisual>> {
+  BorderColor #0b4884
+  FontColor #0b4884
+  shadowing false
+}
+
+rectangle "==Almacenamiento Multimedia\n<size:10>[Software System]</size>\n\nServicio para guardar fotos y videos de alta calidad." <<AlmacenamientoMultimedia>> as AlmacenamientoMultimedia
+rectangle "==CDN\n<size:10>[Software System]</size>\n\nRed de entrega de contenido para distribución global de multimedia." <<CDN>> as CDN
+rectangle "==Servicio de Notificaciones\n<size:10>[Software System]</size>\n\nSistema para notificaciones push y email." <<ServiciodeNotificaciones>> as ServiciodeNotificaciones
+rectangle "==Procesador de Imágenes\n<size:10>[Software System]</size>\n\nServicio para optimizar y procesar imágenes." <<ProcesadordeImágenes>> as ProcesadordeImágenes
+person "==Usuario\n<size:10>[Person]</size>\n\nUsuario que comparte fotos y videos con seguidores y etiquetas." <<Usuario>> as Usuario
+
+rectangle "Red Social Visual\n<size:10>[Software System]</size>" <<RedSocialVisual>> {
+  database "==Base de Datos\n<size:10>[Container: PostgreSQL]</size>\n\nAlmacena usuarios, posts y relaciones." <<RedSocialVisual.BasedeDatos>> as RedSocialVisual.BasedeDatos
+  rectangle "==Aplicación Web\n<size:10>[Container: React]</size>\n\nInterfaz web para compartir y ver contenido visual." <<RedSocialVisual.AplicaciónWeb>> as RedSocialVisual.AplicaciónWeb
+  rectangle "==Aplicación Móvil\n<size:10>[Container: React Native]</size>\n\nApp móvil con cámara integrada." <<RedSocialVisual.AplicaciónMóvil>> as RedSocialVisual.AplicaciónMóvil
+  rectangle "==Captura de Cámara\n<size:10>[Container: React Native Component]</size>\n\nAccede a la cámara del dispositivo para fotos/videos." <<RedSocialVisual.CapturadeCámara>> as RedSocialVisual.CapturadeCámara
+  rectangle "==Filtros Multimedia\n<size:10>[Container: React Native Component]</size>\n\nAplica filtros y efectos a fotos/videos." <<RedSocialVisual.FiltrosMultimedia>> as RedSocialVisual.FiltrosMultimedia
+  rectangle "==Creador de Stories\n<size:10>[Container: React Native Component]</size>\n\nCrea contenido efímero que desaparece en 24h." <<RedSocialVisual.CreadordeStories>> as RedSocialVisual.CreadordeStories
+  rectangle "==Transmisor en Vivo\n<size:10>[Container: React Native Component]</size>\n\nPermite streaming en tiempo real desde el móvil." <<RedSocialVisual.TransmisorenVivo>> as RedSocialVisual.TransmisorenVivo
+  rectangle "==API de la Red Social\n<size:10>[Container: Node.js]</size>\n\nManeja publicaciones, seguidores y contenido multimedia." <<RedSocialVisual.APIdelaRedSocial>> as RedSocialVisual.APIdelaRedSocial
+}
+
+Usuario .[#707070,thickness=2].> RedSocialVisual.AplicaciónMóvil : "<color:#707070>Captura y comparte"
+Usuario .[#707070,thickness=2].> RedSocialVisual.AplicaciónWeb : "<color:#707070>Comparte y consume contenido"
+RedSocialVisual.AplicaciónMóvil .[#707070,thickness=2].> RedSocialVisual.CapturadeCámara : "<color:#707070>Accede cámara"
+RedSocialVisual.AplicaciónMóvil .[#707070,thickness=2].> RedSocialVisual.FiltrosMultimedia : "<color:#707070>Aplica filtros"
+RedSocialVisual.AplicaciónMóvil .[#707070,thickness=2].> RedSocialVisual.CreadordeStories : "<color:#707070>Crea stories"
+RedSocialVisual.AplicaciónMóvil .[#707070,thickness=2].> RedSocialVisual.TransmisorenVivo : "<color:#707070>Transmite en vivo"
+RedSocialVisual.AplicaciónMóvil .[#707070,thickness=2].> RedSocialVisual.APIdelaRedSocial : "<color:#707070>Envía solicitudes"
+RedSocialVisual.AplicaciónWeb .[#707070,thickness=2].> RedSocialVisual.APIdelaRedSocial : "<color:#707070>Envía solicitudes"
+RedSocialVisual.CapturadeCámara .[#707070,thickness=2].> RedSocialVisual.APIdelaRedSocial : "<color:#707070>Sube multimedia"
+RedSocialVisual.FiltrosMultimedia .[#707070,thickness=2].> RedSocialVisual.APIdelaRedSocial : "<color:#707070>Procesa contenido"
+RedSocialVisual.CreadordeStories .[#707070,thickness=2].> RedSocialVisual.APIdelaRedSocial : "<color:#707070>Publica stories"
+RedSocialVisual.TransmisorenVivo .[#707070,thickness=2].> RedSocialVisual.APIdelaRedSocial : "<color:#707070>Inicia streaming"
+RedSocialVisual.APIdelaRedSocial .[#707070,thickness=2].> RedSocialVisual.BasedeDatos : "<color:#707070>Lee/escribe datos"
+RedSocialVisual.APIdelaRedSocial .[#707070,thickness=2].> AlmacenamientoMultimedia : "<color:#707070>Almacena multimedia"
+RedSocialVisual.APIdelaRedSocial .[#707070,thickness=2].> CDN : "<color:#707070>Distribuye contenido"
+RedSocialVisual.APIdelaRedSocial .[#707070,thickness=2].> ServiciodeNotificaciones : "<color:#707070>Envía notificaciones"
+RedSocialVisual.APIdelaRedSocial .[#707070,thickness=2].> ProcesadordeImágenes : "<color:#707070>Procesa imágenes"
+@enduml

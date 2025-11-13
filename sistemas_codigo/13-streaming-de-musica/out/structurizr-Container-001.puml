@@ -1,0 +1,134 @@
+@startuml
+set separator none
+title Streaming de Música - Containers
+
+left to right direction
+
+skinparam {
+  arrowFontSize 10
+  defaultTextAlignment center
+  wrapWidth 200
+  maxMessageSize 100
+}
+
+hide stereotype
+
+skinparam rectangle<<StreamingdeMúsica.APIdeMúsica>> {
+  BackgroundColor #438dd5
+  FontColor #ffffff
+  BorderColor #2e6295
+  shadowing false
+}
+skinparam rectangle<<StreamingdeMúsica.AplicaciónDesktop>> {
+  BackgroundColor #2e7d32
+  FontColor #ffffff
+  BorderColor #1b5e20
+  shadowing false
+}
+skinparam rectangle<<StreamingdeMúsica.AplicaciónMóvil>> {
+  BackgroundColor #438dd5
+  FontColor #ffffff
+  BorderColor #2e6295
+  shadowing false
+}
+skinparam rectangle<<StreamingdeMúsica.AplicaciónWeb>> {
+  BackgroundColor #438dd5
+  FontColor #ffffff
+  BorderColor #2e6295
+  shadowing false
+}
+skinparam database<<StreamingdeMúsica.BasedeDatos>> {
+  BackgroundColor #438dd5
+  FontColor #ffffff
+  BorderColor #2e6295
+  shadowing false
+}
+skinparam rectangle<<CDN>> {
+  BackgroundColor #999999
+  FontColor #ffffff
+  BorderColor #6b6b6b
+  shadowing false
+}
+skinparam rectangle<<StreamingdeMúsica.DescargadorOffline>> {
+  BackgroundColor #66bb6a
+  FontColor #000000
+  BorderColor #2e7d32
+  shadowing false
+}
+skinparam rectangle<<StreamingdeMúsica.Ecualizador>> {
+  BackgroundColor #66bb6a
+  FontColor #000000
+  BorderColor #2e7d32
+  shadowing false
+}
+skinparam rectangle<<StreamingdeMúsica.GestordePlaylists>> {
+  BackgroundColor #66bb6a
+  FontColor #000000
+  BorderColor #2e7d32
+  shadowing false
+}
+skinparam rectangle<<MotordeRecomendaciones>> {
+  BackgroundColor #999999
+  FontColor #ffffff
+  BorderColor #6b6b6b
+  shadowing false
+}
+skinparam person<<Oyente>> {
+  BackgroundColor #08427b
+  FontColor #ffffff
+  BorderColor #052e56
+  shadowing false
+}
+skinparam rectangle<<PasareladePago>> {
+  BackgroundColor #999999
+  FontColor #ffffff
+  BorderColor #6b6b6b
+  shadowing false
+}
+skinparam rectangle<<StreamingdeMúsica.ReproductordeAudio>> {
+  BackgroundColor #66bb6a
+  FontColor #000000
+  BorderColor #2e7d32
+  shadowing false
+}
+skinparam rectangle<<StreamingdeMúsica>> {
+  BorderColor #0b4884
+  FontColor #0b4884
+  shadowing false
+}
+
+rectangle "==Pasarela de Pago\n<size:10>[Software System]</size>\n\nSistema para procesar suscripciones premium." <<PasareladePago>> as PasareladePago
+rectangle "==CDN\n<size:10>[Software System]</size>\n\nRed de entrega de contenido para distribución de audio." <<CDN>> as CDN
+rectangle "==Motor de Recomendaciones\n<size:10>[Software System]</size>\n\nServicio para generar playlists personalizadas." <<MotordeRecomendaciones>> as MotordeRecomendaciones
+person "==Oyente\n<size:10>[Person]</size>\n\nUsuario que escucha música con listas, artistas y recomendaciones personalizadas." <<Oyente>> as Oyente
+
+rectangle "Streaming de Música\n<size:10>[Software System]</size>" <<StreamingdeMúsica>> {
+  rectangle "==API de Música\n<size:10>[Container: Node.js]</size>\n\nManeja reproducción, listas y recomendaciones." <<StreamingdeMúsica.APIdeMúsica>> as StreamingdeMúsica.APIdeMúsica
+  database "==Base de Datos\n<size:10>[Container: PostgreSQL]</size>\n\nAlmacena usuarios, música y listas." <<StreamingdeMúsica.BasedeDatos>> as StreamingdeMúsica.BasedeDatos
+  rectangle "==Aplicación Web\n<size:10>[Container: React]</size>\n\nInterfaz web para escuchar música." <<StreamingdeMúsica.AplicaciónWeb>> as StreamingdeMúsica.AplicaciónWeb
+  rectangle "==Aplicación Móvil\n<size:10>[Container: React Native]</size>\n\nApp móvil con reproducción offline." <<StreamingdeMúsica.AplicaciónMóvil>> as StreamingdeMúsica.AplicaciónMóvil
+  rectangle "==Aplicación Desktop\n<size:10>[Container: Electron]</size>\n\nCliente de escritorio." <<StreamingdeMúsica.AplicaciónDesktop>> as StreamingdeMúsica.AplicaciónDesktop
+  rectangle "==Reproductor de Audio\n<size:10>[Container: Electron Component]</size>\n\nComponente para reproducción de música con controles avanzados." <<StreamingdeMúsica.ReproductordeAudio>> as StreamingdeMúsica.ReproductordeAudio
+  rectangle "==Gestor de Playlists\n<size:10>[Container: Electron Component]</size>\n\nPermite crear y editar listas de reproducción." <<StreamingdeMúsica.GestordePlaylists>> as StreamingdeMúsica.GestordePlaylists
+  rectangle "==Descargador Offline\n<size:10>[Container: Electron Component]</size>\n\nPermite descargar música para reproducción sin conexión." <<StreamingdeMúsica.DescargadorOffline>> as StreamingdeMúsica.DescargadorOffline
+  rectangle "==Ecualizador\n<size:10>[Container: Electron Component]</size>\n\nControles avanzados de audio y efectos." <<StreamingdeMúsica.Ecualizador>> as StreamingdeMúsica.Ecualizador
+}
+
+Oyente .[#707070,thickness=2].> StreamingdeMúsica.AplicaciónDesktop : "<color:#707070>Cliente desktop"
+StreamingdeMúsica.AplicaciónDesktop .[#707070,thickness=2].> StreamingdeMúsica.ReproductordeAudio : "<color:#707070>Reproduce música"
+StreamingdeMúsica.AplicaciónDesktop .[#707070,thickness=2].> StreamingdeMúsica.GestordePlaylists : "<color:#707070>Gestiona playlists"
+StreamingdeMúsica.AplicaciónDesktop .[#707070,thickness=2].> StreamingdeMúsica.DescargadorOffline : "<color:#707070>Descarga offline"
+StreamingdeMúsica.AplicaciónDesktop .[#707070,thickness=2].> StreamingdeMúsica.Ecualizador : "<color:#707070>Ajusta audio"
+StreamingdeMúsica.ReproductordeAudio .[#707070,thickness=2].> StreamingdeMúsica.APIdeMúsica : "<color:#707070>Solicita stream"
+StreamingdeMúsica.GestordePlaylists .[#707070,thickness=2].> StreamingdeMúsica.APIdeMúsica : "<color:#707070>Guarda playlists"
+StreamingdeMúsica.DescargadorOffline .[#707070,thickness=2].> StreamingdeMúsica.APIdeMúsica : "<color:#707070>Descarga contenido"
+StreamingdeMúsica.Ecualizador .[#707070,thickness=2].> StreamingdeMúsica.APIdeMúsica : "<color:#707070>Aplica efectos"
+Oyente .[#707070,thickness=2].> StreamingdeMúsica.AplicaciónWeb : "<color:#707070>Escucha música"
+Oyente .[#707070,thickness=2].> StreamingdeMúsica.AplicaciónMóvil : "<color:#707070>Reproducción móvil"
+StreamingdeMúsica.AplicaciónWeb .[#707070,thickness=2].> StreamingdeMúsica.APIdeMúsica : "<color:#707070>Solicitudes"
+StreamingdeMúsica.AplicaciónMóvil .[#707070,thickness=2].> StreamingdeMúsica.APIdeMúsica : "<color:#707070>Solicitudes"
+StreamingdeMúsica.APIdeMúsica .[#707070,thickness=2].> StreamingdeMúsica.BasedeDatos : "<color:#707070>Lee/escribe datos"
+StreamingdeMúsica.APIdeMúsica .[#707070,thickness=2].> PasareladePago : "<color:#707070>Procesa pagos"
+StreamingdeMúsica.APIdeMúsica .[#707070,thickness=2].> CDN : "<color:#707070>Entrega audio"
+StreamingdeMúsica.APIdeMúsica .[#707070,thickness=2].> MotordeRecomendaciones : "<color:#707070>Obtiene recomendaciones"
+@enduml

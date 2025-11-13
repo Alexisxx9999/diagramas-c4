@@ -1,0 +1,148 @@
+@startuml
+set separator none
+title Food delivery - Containers
+
+left to right direction
+
+skinparam {
+  arrowFontSize 10
+  defaultTextAlignment center
+  wrapWidth 200
+  maxMessageSize 100
+}
+
+hide stereotype
+
+skinparam rectangle<<Fooddelivery.APIdeFoodDelivery>> {
+  BackgroundColor #438dd5
+  FontColor #ffffff
+  BorderColor #2e6295
+  shadowing false
+}
+skinparam rectangle<<Fooddelivery.AppdeCliente>> {
+  BackgroundColor #438dd5
+  FontColor #ffffff
+  BorderColor #2e6295
+  shadowing false
+}
+skinparam rectangle<<Fooddelivery.AppdeRepartidor>> {
+  BackgroundColor #438dd5
+  FontColor #ffffff
+  BorderColor #2e6295
+  shadowing false
+}
+skinparam rectangle<<Fooddelivery.AppdeRestaurante>> {
+  BackgroundColor #2e7d32
+  FontColor #ffffff
+  BorderColor #1b5e20
+  shadowing false
+}
+skinparam database<<Fooddelivery.BasedeDatos>> {
+  BackgroundColor #438dd5
+  FontColor #ffffff
+  BorderColor #2e6295
+  shadowing false
+}
+skinparam person<<Cliente>> {
+  BackgroundColor #08427b
+  FontColor #ffffff
+  BorderColor #052e56
+  shadowing false
+}
+skinparam rectangle<<Fooddelivery.EditordeMenú>> {
+  BackgroundColor #66bb6a
+  FontColor #000000
+  BorderColor #2e7d32
+  shadowing false
+}
+skinparam rectangle<<Fooddelivery.GestordePedidos>> {
+  BackgroundColor #66bb6a
+  FontColor #000000
+  BorderColor #2e7d32
+  shadowing false
+}
+skinparam rectangle<<Fooddelivery.PaneldeAnalytics>> {
+  BackgroundColor #66bb6a
+  FontColor #000000
+  BorderColor #2e7d32
+  shadowing false
+}
+skinparam rectangle<<PasareladePago>> {
+  BackgroundColor #999999
+  FontColor #ffffff
+  BorderColor #6b6b6b
+  shadowing false
+}
+skinparam rectangle<<Fooddelivery.RastreadordeEntregas>> {
+  BackgroundColor #66bb6a
+  FontColor #000000
+  BorderColor #2e7d32
+  shadowing false
+}
+skinparam person<<Repartidor>> {
+  BackgroundColor #08427b
+  FontColor #ffffff
+  BorderColor #052e56
+  shadowing false
+}
+skinparam person<<Restaurante>> {
+  BackgroundColor #08427b
+  FontColor #ffffff
+  BorderColor #052e56
+  shadowing false
+}
+skinparam rectangle<<ServiciodeMapas>> {
+  BackgroundColor #999999
+  FontColor #ffffff
+  BorderColor #6b6b6b
+  shadowing false
+}
+skinparam rectangle<<ServiciodeNotificaciones>> {
+  BackgroundColor #999999
+  FontColor #ffffff
+  BorderColor #6b6b6b
+  shadowing false
+}
+skinparam rectangle<<Fooddelivery>> {
+  BorderColor #0b4884
+  FontColor #0b4884
+  shadowing false
+}
+
+rectangle "==Servicio de Mapas\n<size:10>[Software System]</size>\n\nSistema para navegación y ubicación GPS." <<ServiciodeMapas>> as ServiciodeMapas
+rectangle "==Pasarela de Pago\n<size:10>[Software System]</size>\n\nSistema para procesar pagos de pedidos." <<PasareladePago>> as PasareladePago
+rectangle "==Servicio de Notificaciones\n<size:10>[Software System]</size>\n\nSistema para notificaciones push de pedidos." <<ServiciodeNotificaciones>> as ServiciodeNotificaciones
+person "==Cliente\n<size:10>[Person]</size>\n\nUsuario que pide comida en línea." <<Cliente>> as Cliente
+person "==Restaurante\n<size:10>[Person]</size>\n\nUsuario que ofrece comida para entrega." <<Restaurante>> as Restaurante
+person "==Repartidor\n<size:10>[Person]</size>\n\nUsuario que entrega pedidos." <<Repartidor>> as Repartidor
+
+rectangle "Food delivery\n<size:10>[Software System]</size>" <<Fooddelivery>> {
+  rectangle "==Rastreador de Entregas\n<size:10>[Container: React Component]</size>\n\nMuestra estado de entregas en tiempo real." <<Fooddelivery.RastreadordeEntregas>> as Fooddelivery.RastreadordeEntregas
+  rectangle "==App de Repartidor\n<size:10>[Container: React Native]</size>\n\nInterfaz móvil para entregas." <<Fooddelivery.AppdeRepartidor>> as Fooddelivery.AppdeRepartidor
+  rectangle "==API de Food Delivery\n<size:10>[Container: Node.js]</size>\n\nManeja pedidos, matching y pagos." <<Fooddelivery.APIdeFoodDelivery>> as Fooddelivery.APIdeFoodDelivery
+  database "==Base de Datos\n<size:10>[Container: PostgreSQL]</size>\n\nAlmacena pedidos, usuarios y transacciones." <<Fooddelivery.BasedeDatos>> as Fooddelivery.BasedeDatos
+  rectangle "==App de Cliente\n<size:10>[Container: React Native]</size>\n\nInterfaz móvil para hacer pedidos." <<Fooddelivery.AppdeCliente>> as Fooddelivery.AppdeCliente
+  rectangle "==App de Restaurante\n<size:10>[Container: React]</size>\n\nInterfaz para gestionar pedidos." <<Fooddelivery.AppdeRestaurante>> as Fooddelivery.AppdeRestaurante
+  rectangle "==Gestor de Pedidos\n<size:10>[Container: React Component]</size>\n\nMuestra pedidos entrantes y permite gestión." <<Fooddelivery.GestordePedidos>> as Fooddelivery.GestordePedidos
+  rectangle "==Editor de Menú\n<size:10>[Container: React Component]</size>\n\nPermite actualizar menú y precios." <<Fooddelivery.EditordeMenú>> as Fooddelivery.EditordeMenú
+  rectangle "==Panel de Analytics\n<size:10>[Container: React Component]</size>\n\nMuestra estadísticas de ventas y pedidos." <<Fooddelivery.PaneldeAnalytics>> as Fooddelivery.PaneldeAnalytics
+}
+
+Cliente .[#707070,thickness=2].> Fooddelivery.AppdeCliente : "<color:#707070>Hace pedidos"
+Restaurante .[#707070,thickness=2].> Fooddelivery.AppdeRestaurante : "<color:#707070>Gestiona pedidos"
+Repartidor .[#707070,thickness=2].> Fooddelivery.AppdeRepartidor : "<color:#707070>Acepta entregas"
+Fooddelivery.AppdeRestaurante .[#707070,thickness=2].> Fooddelivery.GestordePedidos : "<color:#707070>Ve pedidos"
+Fooddelivery.AppdeRestaurante .[#707070,thickness=2].> Fooddelivery.EditordeMenú : "<color:#707070>Edita menú"
+Fooddelivery.AppdeRestaurante .[#707070,thickness=2].> Fooddelivery.PaneldeAnalytics : "<color:#707070>Ve estadísticas"
+Fooddelivery.AppdeRestaurante .[#707070,thickness=2].> Fooddelivery.RastreadordeEntregas : "<color:#707070>Rastrea entregas"
+Fooddelivery.GestordePedidos .[#707070,thickness=2].> Fooddelivery.APIdeFoodDelivery : "<color:#707070>Acepta/rechaza pedidos"
+Fooddelivery.EditordeMenú .[#707070,thickness=2].> Fooddelivery.APIdeFoodDelivery : "<color:#707070>Actualiza menú"
+Fooddelivery.PaneldeAnalytics .[#707070,thickness=2].> Fooddelivery.APIdeFoodDelivery : "<color:#707070>Obtiene datos"
+Fooddelivery.RastreadordeEntregas .[#707070,thickness=2].> Fooddelivery.APIdeFoodDelivery : "<color:#707070>Consulta estado"
+Fooddelivery.AppdeCliente .[#707070,thickness=2].> Fooddelivery.APIdeFoodDelivery : "<color:#707070>Envía pedido"
+Fooddelivery.AppdeRepartidor .[#707070,thickness=2].> Fooddelivery.APIdeFoodDelivery : "<color:#707070>Actualiza estado"
+Fooddelivery.APIdeFoodDelivery .[#707070,thickness=2].> Fooddelivery.BasedeDatos : "<color:#707070>Lee/escribe datos"
+Fooddelivery.APIdeFoodDelivery .[#707070,thickness=2].> ServiciodeMapas : "<color:#707070>Calcula rutas"
+Fooddelivery.APIdeFoodDelivery .[#707070,thickness=2].> PasareladePago : "<color:#707070>Procesa pagos"
+Fooddelivery.APIdeFoodDelivery .[#707070,thickness=2].> ServiciodeNotificaciones : "<color:#707070>Envía notificaciones"
+@enduml

@@ -1,0 +1,57 @@
+@startuml
+set separator none
+title Plataforma de e-Learning - System Context
+
+left to right direction
+
+skinparam {
+  arrowFontSize 10
+  defaultTextAlignment center
+  wrapWidth 200
+  maxMessageSize 100
+}
+
+hide stereotype
+
+skinparam rectangle<<AlmacenamientodeVideos>> {
+  BackgroundColor #999999
+  FontColor #ffffff
+  BorderColor #6b6b6b
+  shadowing false
+}
+skinparam rectangle<<PasareladePago>> {
+  BackgroundColor #999999
+  FontColor #ffffff
+  BorderColor #6b6b6b
+  shadowing false
+}
+skinparam rectangle<<PlataformadeeLearning>> {
+  BackgroundColor #1168bd
+  FontColor #ffffff
+  BorderColor #0b4884
+  shadowing false
+}
+skinparam rectangle<<ServiciodeEmail>> {
+  BackgroundColor #999999
+  FontColor #ffffff
+  BorderColor #6b6b6b
+  shadowing false
+}
+skinparam person<<Usuario>> {
+  BackgroundColor #08427b
+  FontColor #ffffff
+  BorderColor #052e56
+  shadowing false
+}
+
+person "==Usuario\n<size:10>[Person]</size>\n\nUsuario que toma cursos, evaluaciones y obtiene certificados." <<Usuario>> as Usuario
+rectangle "==Plataforma de e-Learning\n<size:10>[Software System]</size>\n\nSistema educativo virtual con cursos, evaluaciones y certificados." <<PlataformadeeLearning>> as PlataformadeeLearning
+rectangle "==Pasarela de Pago\n<size:10>[Software System]</size>\n\nSistema para procesar pagos de cursos." <<PasareladePago>> as PasareladePago
+rectangle "==Almacenamiento de Videos\n<size:10>[Software System]</size>\n\nServicio para guardar contenido educativo." <<AlmacenamientodeVideos>> as AlmacenamientodeVideos
+rectangle "==Servicio de Email\n<size:10>[Software System]</size>\n\nSistema para envío de certificados y notificaciones." <<ServiciodeEmail>> as ServiciodeEmail
+
+Usuario .[#707070,thickness=2].> PlataformadeeLearning : "<color:#707070>Toma cursos y obtiene certificados"
+PlataformadeeLearning .[#707070,thickness=2].> PasareladePago : "<color:#707070>Procesa pagos"
+PlataformadeeLearning .[#707070,thickness=2].> AlmacenamientodeVideos : "<color:#707070>Almacena contenido"
+PlataformadeeLearning .[#707070,thickness=2].> ServiciodeEmail : "<color:#707070>Envía certificados"
+@enduml

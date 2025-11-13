@@ -1,0 +1,49 @@
+@startuml
+set separator none
+title Sistema de Suscripciones - System Context
+
+left to right direction
+
+skinparam {
+  arrowFontSize 10
+  defaultTextAlignment center
+  wrapWidth 200
+  maxMessageSize 100
+}
+
+hide stereotype
+
+skinparam rectangle<<PasareladePago>> {
+  BackgroundColor #999999
+  FontColor #ffffff
+  BorderColor #6b6b6b
+  shadowing false
+}
+skinparam rectangle<<SistemadeEntregadeContenido>> {
+  BackgroundColor #999999
+  FontColor #ffffff
+  BorderColor #6b6b6b
+  shadowing false
+}
+skinparam rectangle<<SistemadeSuscripciones>> {
+  BackgroundColor #1168bd
+  FontColor #ffffff
+  BorderColor #0b4884
+  shadowing false
+}
+skinparam person<<Usuario>> {
+  BackgroundColor #08427b
+  FontColor #ffffff
+  BorderColor #052e56
+  shadowing false
+}
+
+person "==Usuario\n<size:10>[Person]</size>\n\nUsuario que se suscribe y accede a contenido." <<Usuario>> as Usuario
+rectangle "==Sistema de Suscripciones\n<size:10>[Software System]</size>\n\nPlataforma que cobra periódicamente por acceso a servicios o productos exclusivos." <<SistemadeSuscripciones>> as SistemadeSuscripciones
+rectangle "==Pasarela de Pago\n<size:10>[Software System]</size>\n\nSistema externo para procesar pagos recurrentes." <<PasareladePago>> as PasareladePago
+rectangle "==Sistema de Entrega de Contenido\n<size:10>[Software System]</size>\n\nSistema para servir contenido exclusivo a suscriptores." <<SistemadeEntregadeContenido>> as SistemadeEntregadeContenido
+
+Usuario .[#707070,thickness=2].> SistemadeSuscripciones : "<color:#707070>Se suscribe y accede a contenido"
+SistemadeSuscripciones .[#707070,thickness=2].> PasareladePago : "<color:#707070>Procesa pagos recurrentes"
+SistemadeSuscripciones .[#707070,thickness=2].> SistemadeEntregadeContenido : "<color:#707070>Entrega contenido exclusivo"
+@enduml

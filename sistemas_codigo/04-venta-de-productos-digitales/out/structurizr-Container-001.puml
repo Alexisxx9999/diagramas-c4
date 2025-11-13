@@ -1,0 +1,116 @@
+@startuml
+set separator none
+title Venta de Productos Digitales - Containers
+
+left to right direction
+
+skinparam {
+  arrowFontSize 10
+  defaultTextAlignment center
+  wrapWidth 200
+  maxMessageSize 100
+}
+
+hide stereotype
+
+skinparam rectangle<<VentadeProductosDigitales.APIdeTiendaDigital>> {
+  BackgroundColor #438dd5
+  FontColor #ffffff
+  BorderColor #2e6295
+  shadowing false
+}
+skinparam rectangle<<AlmacenamientodeArchivos>> {
+  BackgroundColor #999999
+  FontColor #ffffff
+  BorderColor #6b6b6b
+  shadowing false
+}
+skinparam rectangle<<VentadeProductosDigitales.AplicaciónWeb>> {
+  BackgroundColor #2e7d32
+  FontColor #ffffff
+  BorderColor #1b5e20
+  shadowing false
+}
+skinparam database<<VentadeProductosDigitales.BasedeDatos>> {
+  BackgroundColor #438dd5
+  FontColor #ffffff
+  BorderColor #2e6295
+  shadowing false
+}
+skinparam rectangle<<VentadeProductosDigitales.CarritodeCompras>> {
+  BackgroundColor #66bb6a
+  FontColor #000000
+  BorderColor #2e7d32
+  shadowing false
+}
+skinparam rectangle<<VentadeProductosDigitales.CatálogodeProductos>> {
+  BackgroundColor #66bb6a
+  FontColor #000000
+  BorderColor #2e7d32
+  shadowing false
+}
+skinparam person<<Comprador>> {
+  BackgroundColor #08427b
+  FontColor #ffffff
+  BorderColor #052e56
+  shadowing false
+}
+skinparam rectangle<<VentadeProductosDigitales.FormulariodeCheckout>> {
+  BackgroundColor #66bb6a
+  FontColor #000000
+  BorderColor #2e7d32
+  shadowing false
+}
+skinparam rectangle<<VentadeProductosDigitales.GestordeDescargas>> {
+  BackgroundColor #66bb6a
+  FontColor #000000
+  BorderColor #2e7d32
+  shadowing false
+}
+skinparam rectangle<<PasareladePago>> {
+  BackgroundColor #999999
+  FontColor #ffffff
+  BorderColor #6b6b6b
+  shadowing false
+}
+skinparam rectangle<<ServiciodeDescargas>> {
+  BackgroundColor #999999
+  FontColor #ffffff
+  BorderColor #6b6b6b
+  shadowing false
+}
+skinparam rectangle<<VentadeProductosDigitales>> {
+  BorderColor #0b4884
+  FontColor #0b4884
+  shadowing false
+}
+
+rectangle "==Servicio de Descargas\n<size:10>[Software System]</size>\n\nSistema para entrega de archivos digitales." <<ServiciodeDescargas>> as ServiciodeDescargas
+person "==Comprador\n<size:10>[Person]</size>\n\nUsuario que compra productos digitales descargables." <<Comprador>> as Comprador
+rectangle "==Almacenamiento de Archivos\n<size:10>[Software System]</size>\n\nGuarda archivos digitales para descarga." <<AlmacenamientodeArchivos>> as AlmacenamientodeArchivos
+rectangle "==Pasarela de Pago\n<size:10>[Software System]</size>\n\nSistema externo para procesar pagos." <<PasareladePago>> as PasareladePago
+
+rectangle "Venta de Productos Digitales\n<size:10>[Software System]</size>" <<VentadeProductosDigitales>> {
+  rectangle "==Aplicación Web\n<size:10>[Container: React]</size>\n\nInterfaz web para navegar y comprar productos digitales." <<VentadeProductosDigitales.AplicaciónWeb>> as VentadeProductosDigitales.AplicaciónWeb
+  rectangle "==Catálogo de Productos\n<size:10>[Container: React Component]</size>\n\nMuestra productos disponibles con filtros y búsqueda." <<VentadeProductosDigitales.CatálogodeProductos>> as VentadeProductosDigitales.CatálogodeProductos
+  rectangle "==Carrito de Compras\n<size:10>[Container: React Component]</size>\n\nGestiona items seleccionados antes de compra." <<VentadeProductosDigitales.CarritodeCompras>> as VentadeProductosDigitales.CarritodeCompras
+  rectangle "==Formulario de Checkout\n<size:10>[Container: React Component]</size>\n\nCaptura datos de pago y dirección." <<VentadeProductosDigitales.FormulariodeCheckout>> as VentadeProductosDigitales.FormulariodeCheckout
+  rectangle "==Gestor de Descargas\n<size:10>[Container: React Component]</size>\n\nPermite descargar productos comprados." <<VentadeProductosDigitales.GestordeDescargas>> as VentadeProductosDigitales.GestordeDescargas
+  rectangle "==API de Tienda Digital\n<size:10>[Container: Node.js]</size>\n\nManeja lógica de negocio, pagos y entregas." <<VentadeProductosDigitales.APIdeTiendaDigital>> as VentadeProductosDigitales.APIdeTiendaDigital
+  database "==Base de Datos\n<size:10>[Container: PostgreSQL]</size>\n\nAlmacena productos, usuarios y transacciones." <<VentadeProductosDigitales.BasedeDatos>> as VentadeProductosDigitales.BasedeDatos
+}
+
+Comprador .[#707070,thickness=2].> VentadeProductosDigitales.AplicaciónWeb : "<color:#707070>Navega y compra productos"
+VentadeProductosDigitales.AplicaciónWeb .[#707070,thickness=2].> VentadeProductosDigitales.CatálogodeProductos : "<color:#707070>Muestra catálogo"
+VentadeProductosDigitales.AplicaciónWeb .[#707070,thickness=2].> VentadeProductosDigitales.CarritodeCompras : "<color:#707070>Gestiona carrito"
+VentadeProductosDigitales.AplicaciónWeb .[#707070,thickness=2].> VentadeProductosDigitales.FormulariodeCheckout : "<color:#707070>Procesa pago"
+VentadeProductosDigitales.AplicaciónWeb .[#707070,thickness=2].> VentadeProductosDigitales.GestordeDescargas : "<color:#707070>Descarga productos"
+VentadeProductosDigitales.CatálogodeProductos .[#707070,thickness=2].> VentadeProductosDigitales.APIdeTiendaDigital : "<color:#707070>Solicita productos"
+VentadeProductosDigitales.CarritodeCompras .[#707070,thickness=2].> VentadeProductosDigitales.APIdeTiendaDigital : "<color:#707070>Gestiona carrito"
+VentadeProductosDigitales.FormulariodeCheckout .[#707070,thickness=2].> VentadeProductosDigitales.APIdeTiendaDigital : "<color:#707070>Procesa pago"
+VentadeProductosDigitales.GestordeDescargas .[#707070,thickness=2].> VentadeProductosDigitales.APIdeTiendaDigital : "<color:#707070>Solicita descarga"
+VentadeProductosDigitales.APIdeTiendaDigital .[#707070,thickness=2].> VentadeProductosDigitales.BasedeDatos : "<color:#707070>Lee/escribe datos"
+VentadeProductosDigitales.APIdeTiendaDigital .[#707070,thickness=2].> AlmacenamientodeArchivos : "<color:#707070>Accede archivos"
+VentadeProductosDigitales.APIdeTiendaDigital .[#707070,thickness=2].> PasareladePago : "<color:#707070>Procesa pagos"
+VentadeProductosDigitales.APIdeTiendaDigital .[#707070,thickness=2].> ServiciodeDescargas : "<color:#707070>Entrega archivos"
+@enduml

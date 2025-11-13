@@ -1,0 +1,72 @@
+@startuml
+set separator none
+title Gestión de flotas - App de Conductor - Components
+
+left to right direction
+
+skinparam {
+  arrowFontSize 10
+  defaultTextAlignment center
+  wrapWidth 200
+  maxMessageSize 100
+}
+
+hide stereotype
+
+skinparam rectangle<<Gestióndeflotas.APIdeFlota>> {
+  BackgroundColor #438dd5
+  FontColor #ffffff
+  BorderColor #2e6295
+  shadowing false
+}
+skinparam person<<Conductor>> {
+  BackgroundColor #08427b
+  FontColor #ffffff
+  BorderColor #052e56
+  shadowing false
+}
+skinparam person<<GestordeFlota>> {
+  BackgroundColor #08427b
+  FontColor #ffffff
+  BorderColor #052e56
+  shadowing false
+}
+skinparam rectangle<<Gestióndeflotas.PaneldeControl>> {
+  BackgroundColor #438dd5
+  FontColor #ffffff
+  BorderColor #2e6295
+  shadowing false
+}
+skinparam rectangle<<ServicioGPS>> {
+  BackgroundColor #999999
+  FontColor #ffffff
+  BorderColor #6b6b6b
+  shadowing false
+}
+skinparam rectangle<<ServiciodeMapas>> {
+  BackgroundColor #999999
+  FontColor #ffffff
+  BorderColor #6b6b6b
+  shadowing false
+}
+skinparam rectangle<<SistemadeMantenimiento>> {
+  BackgroundColor #999999
+  FontColor #ffffff
+  BorderColor #6b6b6b
+  shadowing false
+}
+
+person "==Gestor de Flota\n<size:10>[Person]</size>\n\nUsuario que administra vehículos y rutas." <<GestordeFlota>> as GestordeFlota
+rectangle "==Servicio GPS\n<size:10>[Software System]</size>\n\nSistema para rastreo en tiempo real de vehículos." <<ServicioGPS>> as ServicioGPS
+person "==Conductor\n<size:10>[Person]</size>\n\nUsuario que opera vehículos." <<Conductor>> as Conductor
+rectangle "==Servicio de Mapas\n<size:10>[Software System]</size>\n\nSistema para planificación de rutas." <<ServiciodeMapas>> as ServiciodeMapas
+rectangle "==Sistema de Mantenimiento\n<size:10>[Software System]</size>\n\nPlataforma externa para gestión de reparaciones." <<SistemadeMantenimiento>> as SistemadeMantenimiento
+rectangle "==Panel de Control\n<size:10>[Container: React]</size>\n\nInterfaz web para gestión de flota." <<Gestióndeflotas.PaneldeControl>> as Gestióndeflotas.PaneldeControl
+rectangle "==API de Flota\n<size:10>[Container: Node.js]</size>\n\nManeja datos de vehículos y rutas." <<Gestióndeflotas.APIdeFlota>> as Gestióndeflotas.APIdeFlota
+
+GestordeFlota .[#707070,thickness=2].> Gestióndeflotas.PaneldeControl : "<color:#707070>Gestiona flota"
+Gestióndeflotas.PaneldeControl .[#707070,thickness=2].> Gestióndeflotas.APIdeFlota : "<color:#707070>Envía solicitudes"
+Gestióndeflotas.APIdeFlota .[#707070,thickness=2].> ServicioGPS : "<color:#707070>Obtiene ubicación"
+Gestióndeflotas.APIdeFlota .[#707070,thickness=2].> ServiciodeMapas : "<color:#707070>Planifica rutas"
+Gestióndeflotas.APIdeFlota .[#707070,thickness=2].> SistemadeMantenimiento : "<color:#707070>Programa mantenimiento"
+@enduml

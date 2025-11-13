@@ -1,0 +1,57 @@
+@startuml
+set separator none
+title Venta de Productos Digitales - System Context
+
+left to right direction
+
+skinparam {
+  arrowFontSize 10
+  defaultTextAlignment center
+  wrapWidth 200
+  maxMessageSize 100
+}
+
+hide stereotype
+
+skinparam rectangle<<AlmacenamientodeArchivos>> {
+  BackgroundColor #999999
+  FontColor #ffffff
+  BorderColor #6b6b6b
+  shadowing false
+}
+skinparam rectangle<<PasareladePago>> {
+  BackgroundColor #999999
+  FontColor #ffffff
+  BorderColor #6b6b6b
+  shadowing false
+}
+skinparam rectangle<<ServiciodeDescargas>> {
+  BackgroundColor #999999
+  FontColor #ffffff
+  BorderColor #6b6b6b
+  shadowing false
+}
+skinparam person<<Usuario>> {
+  BackgroundColor #08427b
+  FontColor #ffffff
+  BorderColor #052e56
+  shadowing false
+}
+skinparam rectangle<<VentadeProductosDigitales>> {
+  BackgroundColor #1168bd
+  FontColor #ffffff
+  BorderColor #0b4884
+  shadowing false
+}
+
+person "==Usuario\n<size:10>[Person]</size>\n\nUsuario que compra productos digitales descargables." <<Usuario>> as Usuario
+rectangle "==Venta de Productos Digitales\n<size:10>[Software System]</size>\n\nSistema de comercialización de bienes intangibles descargables o en línea." <<VentadeProductosDigitales>> as VentadeProductosDigitales
+rectangle "==Pasarela de Pago\n<size:10>[Software System]</size>\n\nSistema externo para procesar pagos." <<PasareladePago>> as PasareladePago
+rectangle "==Servicio de Descargas\n<size:10>[Software System]</size>\n\nSistema para entrega de archivos digitales." <<ServiciodeDescargas>> as ServiciodeDescargas
+rectangle "==Almacenamiento de Archivos\n<size:10>[Software System]</size>\n\nSistema para guardar archivos digitales." <<AlmacenamientodeArchivos>> as AlmacenamientodeArchivos
+
+Usuario .[#707070,thickness=2].> VentadeProductosDigitales : "<color:#707070>Compra productos digitales"
+VentadeProductosDigitales .[#707070,thickness=2].> PasareladePago : "<color:#707070>Procesa pagos"
+VentadeProductosDigitales .[#707070,thickness=2].> ServiciodeDescargas : "<color:#707070>Entrega archivos"
+VentadeProductosDigitales .[#707070,thickness=2].> AlmacenamientodeArchivos : "<color:#707070>Almacena archivos"
+@enduml

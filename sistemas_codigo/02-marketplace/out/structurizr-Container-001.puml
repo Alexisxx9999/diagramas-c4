@@ -1,0 +1,141 @@
+@startuml
+set separator none
+title Marketplace - Containers
+
+left to right direction
+
+skinparam {
+  arrowFontSize 10
+  defaultTextAlignment center
+  wrapWidth 200
+  maxMessageSize 100
+}
+
+hide stereotype
+
+skinparam rectangle<<Marketplace.APIdelMarketplace>> {
+  BackgroundColor #438dd5
+  FontColor #ffffff
+  BorderColor #2e6295
+  shadowing false
+}
+skinparam rectangle<<Marketplace.AplicaciónWeb>> {
+  BackgroundColor #438dd5
+  FontColor #ffffff
+  BorderColor #2e6295
+  shadowing false
+}
+skinparam database<<Marketplace.BasedeDatos>> {
+  BackgroundColor #438dd5
+  FontColor #ffffff
+  BorderColor #2e6295
+  shadowing false
+}
+skinparam person<<Comprador>> {
+  BackgroundColor #08427b
+  FontColor #ffffff
+  BorderColor #052e56
+  shadowing false
+}
+skinparam rectangle<<Marketplace.ControldeInventario>> {
+  BackgroundColor #66bb6a
+  FontColor #000000
+  BorderColor #2e7d32
+  shadowing false
+}
+skinparam rectangle<<Marketplace.GestióndePedidos>> {
+  BackgroundColor #66bb6a
+  FontColor #000000
+  BorderColor #2e7d32
+  shadowing false
+}
+skinparam rectangle<<Marketplace.GestordeProductos>> {
+  BackgroundColor #66bb6a
+  FontColor #000000
+  BorderColor #2e7d32
+  shadowing false
+}
+skinparam rectangle<<MotordeBúsqueda>> {
+  BackgroundColor #999999
+  FontColor #ffffff
+  BorderColor #6b6b6b
+  shadowing false
+}
+skinparam rectangle<<Marketplace.PaneldeVentas>> {
+  BackgroundColor #66bb6a
+  FontColor #000000
+  BorderColor #2e7d32
+  shadowing false
+}
+skinparam rectangle<<PasareladePago>> {
+  BackgroundColor #999999
+  FontColor #ffffff
+  BorderColor #6b6b6b
+  shadowing false
+}
+skinparam rectangle<<Marketplace.PortaldeVendedor>> {
+  BackgroundColor #2e7d32
+  FontColor #ffffff
+  BorderColor #1b5e20
+  shadowing false
+}
+skinparam rectangle<<Marketplace.ReportesdePagos>> {
+  BackgroundColor #66bb6a
+  FontColor #000000
+  BorderColor #2e7d32
+  shadowing false
+}
+skinparam rectangle<<ServiciodeEnvío>> {
+  BackgroundColor #999999
+  FontColor #ffffff
+  BorderColor #6b6b6b
+  shadowing false
+}
+skinparam person<<Vendedor>> {
+  BackgroundColor #08427b
+  FontColor #ffffff
+  BorderColor #052e56
+  shadowing false
+}
+skinparam rectangle<<Marketplace>> {
+  BorderColor #0b4884
+  FontColor #0b4884
+  shadowing false
+}
+
+rectangle "==Motor de Búsqueda\n<size:10>[Software System]</size>\n\nIndexa y busca productos eficientemente." <<MotordeBúsqueda>> as MotordeBúsqueda
+rectangle "==Pasarela de Pago\n<size:10>[Software System]</size>\n\nSistema externo para procesar pagos." <<PasareladePago>> as PasareladePago
+rectangle "==Servicio de Envío\n<size:10>[Software System]</size>\n\nSistema externo para gestionar entregas." <<ServiciodeEnvío>> as ServiciodeEnvío
+person "==Comprador\n<size:10>[Person]</size>\n\nUsuario que busca y compra productos en el marketplace." <<Comprador>> as Comprador
+person "==Vendedor\n<size:10>[Person]</size>\n\nUsuario que ofrece productos para venta en el marketplace." <<Vendedor>> as Vendedor
+
+rectangle "Marketplace\n<size:10>[Software System]</size>" <<Marketplace>> {
+  rectangle "==Reportes de Pagos\n<size:10>[Container: Vue.js Component]</size>\n\nMuestra pagos recibidos y comisiones." <<Marketplace.ReportesdePagos>> as Marketplace.ReportesdePagos
+  rectangle "==API del Marketplace\n<size:10>[Container: Node.js]</size>\n\nManeja lógica de negocio, productos y transacciones." <<Marketplace.APIdelMarketplace>> as Marketplace.APIdelMarketplace
+  database "==Base de Datos\n<size:10>[Container: PostgreSQL]</size>\n\nAlmacena productos, usuarios, pedidos y transacciones." <<Marketplace.BasedeDatos>> as Marketplace.BasedeDatos
+  rectangle "==Aplicación Web\n<size:10>[Container: React]</size>\n\nInterfaz web para compradores y vendedores." <<Marketplace.AplicaciónWeb>> as Marketplace.AplicaciónWeb
+  rectangle "==Portal de Vendedor\n<size:10>[Container: Vue.js]</size>\n\nHerramientas para gestión de productos y ventas." <<Marketplace.PortaldeVendedor>> as Marketplace.PortaldeVendedor
+  rectangle "==Gestor de Productos\n<size:10>[Container: Vue.js Component]</size>\n\nPermite crear y editar productos." <<Marketplace.GestordeProductos>> as Marketplace.GestordeProductos
+  rectangle "==Panel de Ventas\n<size:10>[Container: Vue.js Component]</size>\n\nMuestra estadísticas de ventas y ganancias." <<Marketplace.PaneldeVentas>> as Marketplace.PaneldeVentas
+  rectangle "==Control de Inventario\n<size:10>[Container: Vue.js Component]</size>\n\nGestiona stock y disponibilidad." <<Marketplace.ControldeInventario>> as Marketplace.ControldeInventario
+  rectangle "==Gestión de Pedidos\n<size:10>[Container: Vue.js Component]</size>\n\nPermite ver y gestionar pedidos." <<Marketplace.GestióndePedidos>> as Marketplace.GestióndePedidos
+}
+
+Comprador .[#707070,thickness=2].> Marketplace.AplicaciónWeb : "<color:#707070>Busca y compra productos"
+Vendedor .[#707070,thickness=2].> Marketplace.PortaldeVendedor : "<color:#707070>Gestiona productos y ventas"
+Marketplace.PortaldeVendedor .[#707070,thickness=2].> Marketplace.GestordeProductos : "<color:#707070>Crea/edita productos"
+Marketplace.PortaldeVendedor .[#707070,thickness=2].> Marketplace.PaneldeVentas : "<color:#707070>Ve estadísticas"
+Marketplace.PortaldeVendedor .[#707070,thickness=2].> Marketplace.ControldeInventario : "<color:#707070>Gestiona stock"
+Marketplace.PortaldeVendedor .[#707070,thickness=2].> Marketplace.GestióndePedidos : "<color:#707070>Gestiona pedidos"
+Marketplace.PortaldeVendedor .[#707070,thickness=2].> Marketplace.ReportesdePagos : "<color:#707070>Ve pagos"
+Marketplace.GestordeProductos .[#707070,thickness=2].> Marketplace.APIdelMarketplace : "<color:#707070>Guarda productos"
+Marketplace.PaneldeVentas .[#707070,thickness=2].> Marketplace.APIdelMarketplace : "<color:#707070>Obtiene estadísticas"
+Marketplace.ControldeInventario .[#707070,thickness=2].> Marketplace.APIdelMarketplace : "<color:#707070>Actualiza stock"
+Marketplace.GestióndePedidos .[#707070,thickness=2].> Marketplace.APIdelMarketplace : "<color:#707070>Gestiona pedidos"
+Marketplace.ReportesdePagos .[#707070,thickness=2].> Marketplace.APIdelMarketplace : "<color:#707070>Obtiene reportes"
+Marketplace.AplicaciónWeb .[#707070,thickness=2].> Marketplace.APIdelMarketplace : "<color:#707070>Solicitudes"
+Marketplace.APIdelMarketplace .[#707070,thickness=2].> Marketplace.BasedeDatos : "<color:#707070>Lee/escribe datos"
+Marketplace.APIdelMarketplace .[#707070,thickness=2].> MotordeBúsqueda : "<color:#707070>Indexa productos"
+Marketplace.APIdelMarketplace .[#707070,thickness=2].> PasareladePago : "<color:#707070>Procesa pagos"
+Marketplace.APIdelMarketplace .[#707070,thickness=2].> ServiciodeEnvío : "<color:#707070>Coordina envíos"
+@enduml

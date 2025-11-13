@@ -1,0 +1,41 @@
+@startuml
+set separator none
+title Tienda en Línea Simple - System Context
+
+left to right direction
+
+skinparam {
+  arrowFontSize 10
+  defaultTextAlignment center
+  wrapWidth 200
+  maxMessageSize 100
+}
+
+hide stereotype
+
+skinparam person<<1>> {
+  BackgroundColor #08427b
+  FontColor #ffffff
+  BorderColor #052e56
+  shadowing false
+}
+skinparam rectangle<<PasareladePago>> {
+  BackgroundColor #999999
+  FontColor #ffffff
+  BorderColor #6b6b6b
+  shadowing false
+}
+skinparam rectangle<<TiendaenLíneaSimple>> {
+  BackgroundColor #1168bd
+  FontColor #ffffff
+  BorderColor #0b4884
+  shadowing false
+}
+
+person "==$1\n<size:10>[Person]</size>" <<1>> as 1
+rectangle "==Tienda en Línea Simple\n<size:10>[Software System]</size>\n\nPlataforma donde una sola empresa ofrece sus productos directamente al cliente, con carrito de compras y pasarela de pago." <<TiendaenLíneaSimple>> as TiendaenLíneaSimple
+rectangle "==Pasarela de Pago\n<size:10>[Software System]</size>\n\nSistema externo para procesar pagos." <<PasareladePago>> as PasareladePago
+
+1 .[#707070,thickness=2].> TiendaenLíneaSimple : "<color:#707070>Compra productos"
+TiendaenLíneaSimple .[#707070,thickness=2].> PasareladePago : "<color:#707070>Procesa pagos"
+@enduml

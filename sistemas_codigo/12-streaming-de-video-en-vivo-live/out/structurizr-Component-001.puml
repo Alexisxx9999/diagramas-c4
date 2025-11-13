@@ -1,0 +1,81 @@
+@startuml
+set separator none
+title Streaming de Video en Vivo (Live) - Aplicación Móvil - Components
+
+left to right direction
+
+skinparam {
+  arrowFontSize 10
+  defaultTextAlignment center
+  wrapWidth 200
+  maxMessageSize 100
+}
+
+hide stereotype
+
+skinparam rectangle<<StreamingdeVideoenVivoLive.APIdeStreaming>> {
+  BackgroundColor #438dd5
+  FontColor #ffffff
+  BorderColor #2e6295
+  shadowing false
+}
+skinparam rectangle<<StreamingdeVideoenVivoLive.AplicaciónWeb>> {
+  BackgroundColor #438dd5
+  FontColor #ffffff
+  BorderColor #2e6295
+  shadowing false
+}
+skinparam rectangle<<StreamingdeVideoenVivoLive.AplicacióndeStreaming>> {
+  BackgroundColor #438dd5
+  FontColor #ffffff
+  BorderColor #2e6295
+  shadowing false
+}
+skinparam rectangle<<CDN>> {
+  BackgroundColor #999999
+  FontColor #ffffff
+  BorderColor #6b6b6b
+  shadowing false
+}
+skinparam person<<Espectador>> {
+  BackgroundColor #08427b
+  FontColor #ffffff
+  BorderColor #052e56
+  shadowing false
+}
+skinparam rectangle<<PasareladePago>> {
+  BackgroundColor #999999
+  FontColor #ffffff
+  BorderColor #6b6b6b
+  shadowing false
+}
+skinparam rectangle<<ServiciodeChat>> {
+  BackgroundColor #999999
+  FontColor #ffffff
+  BorderColor #6b6b6b
+  shadowing false
+}
+skinparam person<<Streamer>> {
+  BackgroundColor #08427b
+  FontColor #ffffff
+  BorderColor #052e56
+  shadowing false
+}
+
+rectangle "==API de Streaming\n<size:10>[Container: Node.js]</size>\n\nManeja streams, chat y interacciones." <<StreamingdeVideoenVivoLive.APIdeStreaming>> as StreamingdeVideoenVivoLive.APIdeStreaming
+person "==Espectador\n<size:10>[Person]</size>\n\nUsuario que ve transmisiones en tiempo real con interacción de espectadores." <<Espectador>> as Espectador
+person "==Streamer\n<size:10>[Person]</size>\n\nUsuario que realiza transmisiones en tiempo real." <<Streamer>> as Streamer
+rectangle "==CDN\n<size:10>[Software System]</size>\n\nRed de entrega de contenido para distribución de streams en vivo." <<CDN>> as CDN
+rectangle "==Servicio de Chat\n<size:10>[Software System]</size>\n\nSistema para mensajes en tiempo real durante streams." <<ServiciodeChat>> as ServiciodeChat
+rectangle "==Aplicación Web\n<size:10>[Container: React]</size>\n\nInterfaz web para ver streams." <<StreamingdeVideoenVivoLive.AplicaciónWeb>> as StreamingdeVideoenVivoLive.AplicaciónWeb
+rectangle "==Pasarela de Pago\n<size:10>[Software System]</size>\n\nSistema para donaciones y suscripciones." <<PasareladePago>> as PasareladePago
+rectangle "==Aplicación de Streaming\n<size:10>[Container: Electron]</size>\n\nHerramientas para streamers." <<StreamingdeVideoenVivoLive.AplicacióndeStreaming>> as StreamingdeVideoenVivoLive.AplicacióndeStreaming
+
+Espectador .[#707070,thickness=2].> StreamingdeVideoenVivoLive.AplicaciónWeb : "<color:#707070>Ve streams"
+Streamer .[#707070,thickness=2].> StreamingdeVideoenVivoLive.AplicacióndeStreaming : "<color:#707070>Transmite"
+StreamingdeVideoenVivoLive.AplicaciónWeb .[#707070,thickness=2].> StreamingdeVideoenVivoLive.APIdeStreaming : "<color:#707070>Solicitudes"
+StreamingdeVideoenVivoLive.AplicacióndeStreaming .[#707070,thickness=2].> StreamingdeVideoenVivoLive.APIdeStreaming : "<color:#707070>Envía stream"
+StreamingdeVideoenVivoLive.APIdeStreaming .[#707070,thickness=2].> CDN : "<color:#707070>Entrega stream"
+StreamingdeVideoenVivoLive.APIdeStreaming .[#707070,thickness=2].> ServiciodeChat : "<color:#707070>Gestiona chat"
+StreamingdeVideoenVivoLive.APIdeStreaming .[#707070,thickness=2].> PasareladePago : "<color:#707070>Procesa donaciones"
+@enduml

@@ -1,0 +1,74 @@
+@startuml
+set separator none
+title Streaming de Video on-demand (VOD) - Aplicación Móvil - Components
+
+left to right direction
+
+skinparam {
+  arrowFontSize 10
+  defaultTextAlignment center
+  wrapWidth 200
+  maxMessageSize 100
+}
+
+hide stereotype
+
+skinparam rectangle<<StreamingdeVideoondemandVOD.APIdeStreaming>> {
+  BackgroundColor #438dd5
+  FontColor #ffffff
+  BorderColor #2e6295
+  shadowing false
+}
+skinparam rectangle<<StreamingdeVideoondemandVOD.AplicaciónTV>> {
+  BackgroundColor #438dd5
+  FontColor #ffffff
+  BorderColor #2e6295
+  shadowing false
+}
+skinparam rectangle<<StreamingdeVideoondemandVOD.AplicaciónWeb>> {
+  BackgroundColor #438dd5
+  FontColor #ffffff
+  BorderColor #2e6295
+  shadowing false
+}
+skinparam rectangle<<CDN>> {
+  BackgroundColor #999999
+  FontColor #ffffff
+  BorderColor #6b6b6b
+  shadowing false
+}
+skinparam person<<Espectador>> {
+  BackgroundColor #08427b
+  FontColor #ffffff
+  BorderColor #052e56
+  shadowing false
+}
+skinparam rectangle<<MotordeRecomendaciones>> {
+  BackgroundColor #999999
+  FontColor #ffffff
+  BorderColor #6b6b6b
+  shadowing false
+}
+skinparam rectangle<<PasareladePago>> {
+  BackgroundColor #999999
+  FontColor #ffffff
+  BorderColor #6b6b6b
+  shadowing false
+}
+
+person "==Espectador\n<size:10>[Person]</size>\n\nUsuario que reproduce series o películas bajo demanda con perfiles y recomendaciones." <<Espectador>> as Espectador
+rectangle "==Pasarela de Pago\n<size:10>[Software System]</size>\n\nSistema para procesar suscripciones y pagos." <<PasareladePago>> as PasareladePago
+rectangle "==CDN\n<size:10>[Software System]</size>\n\nRed de entrega de contenido para distribución global de video." <<CDN>> as CDN
+rectangle "==Aplicación Web\n<size:10>[Container: React]</size>\n\nInterfaz web para streaming." <<StreamingdeVideoondemandVOD.AplicaciónWeb>> as StreamingdeVideoondemandVOD.AplicaciónWeb
+rectangle "==Motor de Recomendaciones\n<size:10>[Software System]</size>\n\nServicio para generar sugerencias personalizadas." <<MotordeRecomendaciones>> as MotordeRecomendaciones
+rectangle "==Aplicación TV\n<size:10>[Container: React Native]</size>\n\nApp para smart TVs." <<StreamingdeVideoondemandVOD.AplicaciónTV>> as StreamingdeVideoondemandVOD.AplicaciónTV
+rectangle "==API de Streaming\n<size:10>[Container: Node.js]</size>\n\nManeja reproducción, perfiles y recomendaciones." <<StreamingdeVideoondemandVOD.APIdeStreaming>> as StreamingdeVideoondemandVOD.APIdeStreaming
+
+Espectador .[#707070,thickness=2].> StreamingdeVideoondemandVOD.AplicaciónWeb : "<color:#707070>Ve contenido"
+Espectador .[#707070,thickness=2].> StreamingdeVideoondemandVOD.AplicaciónTV : "<color:#707070>Streaming en TV"
+StreamingdeVideoondemandVOD.AplicaciónWeb .[#707070,thickness=2].> StreamingdeVideoondemandVOD.APIdeStreaming : "<color:#707070>Solicitudes"
+StreamingdeVideoondemandVOD.AplicaciónTV .[#707070,thickness=2].> StreamingdeVideoondemandVOD.APIdeStreaming : "<color:#707070>Solicitudes"
+StreamingdeVideoondemandVOD.APIdeStreaming .[#707070,thickness=2].> PasareladePago : "<color:#707070>Procesa pagos"
+StreamingdeVideoondemandVOD.APIdeStreaming .[#707070,thickness=2].> CDN : "<color:#707070>Entrega video"
+StreamingdeVideoondemandVOD.APIdeStreaming .[#707070,thickness=2].> MotordeRecomendaciones : "<color:#707070>Obtiene recomendaciones"
+@enduml

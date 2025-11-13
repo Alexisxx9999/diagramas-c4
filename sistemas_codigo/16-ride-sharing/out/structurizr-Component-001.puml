@@ -1,0 +1,72 @@
+@startuml
+set separator none
+title Ride-sharing - App de Conductor - Components
+
+left to right direction
+
+skinparam {
+  arrowFontSize 10
+  defaultTextAlignment center
+  wrapWidth 200
+  maxMessageSize 100
+}
+
+hide stereotype
+
+skinparam rectangle<<Ridesharing.APIdeRidesharing>> {
+  BackgroundColor #438dd5
+  FontColor #ffffff
+  BorderColor #2e6295
+  shadowing false
+}
+skinparam rectangle<<Ridesharing.AppdePasajero>> {
+  BackgroundColor #438dd5
+  FontColor #ffffff
+  BorderColor #2e6295
+  shadowing false
+}
+skinparam person<<Conductor>> {
+  BackgroundColor #08427b
+  FontColor #ffffff
+  BorderColor #052e56
+  shadowing false
+}
+skinparam person<<Pasajero>> {
+  BackgroundColor #08427b
+  FontColor #ffffff
+  BorderColor #052e56
+  shadowing false
+}
+skinparam rectangle<<PasareladePago>> {
+  BackgroundColor #999999
+  FontColor #ffffff
+  BorderColor #6b6b6b
+  shadowing false
+}
+skinparam rectangle<<ServiciodeMapas>> {
+  BackgroundColor #999999
+  FontColor #ffffff
+  BorderColor #6b6b6b
+  shadowing false
+}
+skinparam rectangle<<ServiciodeNotificaciones>> {
+  BackgroundColor #999999
+  FontColor #ffffff
+  BorderColor #6b6b6b
+  shadowing false
+}
+
+person "==Pasajero\n<size:10>[Person]</size>\n\nUsuario que solicita viajes." <<Pasajero>> as Pasajero
+rectangle "==Pasarela de Pago\n<size:10>[Software System]</size>\n\nSistema para procesar pagos de viajes." <<PasareladePago>> as PasareladePago
+person "==Conductor\n<size:10>[Person]</size>\n\nUsuario que ofrece servicios de transporte." <<Conductor>> as Conductor
+rectangle "==Servicio de Mapas\n<size:10>[Software System]</size>\n\nSistema para navegación y ubicación GPS." <<ServiciodeMapas>> as ServiciodeMapas
+rectangle "==Servicio de Notificaciones\n<size:10>[Software System]</size>\n\nSistema para notificaciones push de viajes." <<ServiciodeNotificaciones>> as ServiciodeNotificaciones
+rectangle "==App de Pasajero\n<size:10>[Container: React Native]</size>\n\nInterfaz móvil para solicitar viajes." <<Ridesharing.AppdePasajero>> as Ridesharing.AppdePasajero
+rectangle "==API de Ride-sharing\n<size:10>[Container: Node.js]</size>\n\nManeja solicitudes, matching y pagos." <<Ridesharing.APIdeRidesharing>> as Ridesharing.APIdeRidesharing
+
+Pasajero .[#707070,thickness=2].> Ridesharing.AppdePasajero : "<color:#707070>Solicita viaje"
+Ridesharing.AppdePasajero .[#707070,thickness=2].> Ridesharing.APIdeRidesharing : "<color:#707070>Envía solicitudes"
+Ridesharing.APIdeRidesharing .[#707070,thickness=2].> PasareladePago : "<color:#707070>Procesa pagos"
+Ridesharing.APIdeRidesharing .[#707070,thickness=2].> ServiciodeMapas : "<color:#707070>Calcula rutas"
+Ridesharing.APIdeRidesharing .[#707070,thickness=2].> ServiciodeNotificaciones : "<color:#707070>Envía notificaciones"
+@enduml

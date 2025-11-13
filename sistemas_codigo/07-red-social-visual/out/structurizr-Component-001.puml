@@ -1,0 +1,73 @@
+@startuml
+set separator none
+title Red Social Visual - Aplicación Móvil - Components
+
+left to right direction
+
+skinparam {
+  arrowFontSize 10
+  defaultTextAlignment center
+  wrapWidth 200
+  maxMessageSize 100
+}
+
+hide stereotype
+
+skinparam rectangle<<RedSocialVisual.APIdelaRedSocial>> {
+  BackgroundColor #438dd5
+  FontColor #ffffff
+  BorderColor #2e6295
+  shadowing false
+}
+skinparam rectangle<<AlmacenamientoMultimedia>> {
+  BackgroundColor #999999
+  FontColor #ffffff
+  BorderColor #6b6b6b
+  shadowing false
+}
+skinparam rectangle<<RedSocialVisual.AplicaciónWeb>> {
+  BackgroundColor #438dd5
+  FontColor #ffffff
+  BorderColor #2e6295
+  shadowing false
+}
+skinparam rectangle<<CDN>> {
+  BackgroundColor #999999
+  FontColor #ffffff
+  BorderColor #6b6b6b
+  shadowing false
+}
+skinparam rectangle<<ProcesadordeImágenes>> {
+  BackgroundColor #999999
+  FontColor #ffffff
+  BorderColor #6b6b6b
+  shadowing false
+}
+skinparam rectangle<<ServiciodeNotificaciones>> {
+  BackgroundColor #999999
+  FontColor #ffffff
+  BorderColor #6b6b6b
+  shadowing false
+}
+skinparam person<<Usuario>> {
+  BackgroundColor #08427b
+  FontColor #ffffff
+  BorderColor #052e56
+  shadowing false
+}
+
+rectangle "==Almacenamiento Multimedia\n<size:10>[Software System]</size>\n\nServicio para guardar fotos y videos de alta calidad." <<AlmacenamientoMultimedia>> as AlmacenamientoMultimedia
+person "==Usuario\n<size:10>[Person]</size>\n\nUsuario que comparte fotos y videos con seguidores y etiquetas." <<Usuario>> as Usuario
+rectangle "==CDN\n<size:10>[Software System]</size>\n\nRed de entrega de contenido para distribución global de multimedia." <<CDN>> as CDN
+rectangle "==Servicio de Notificaciones\n<size:10>[Software System]</size>\n\nSistema para notificaciones push y email." <<ServiciodeNotificaciones>> as ServiciodeNotificaciones
+rectangle "==Aplicación Web\n<size:10>[Container: React]</size>\n\nInterfaz web para compartir y ver contenido visual." <<RedSocialVisual.AplicaciónWeb>> as RedSocialVisual.AplicaciónWeb
+rectangle "==Procesador de Imágenes\n<size:10>[Software System]</size>\n\nServicio para optimizar y procesar imágenes." <<ProcesadordeImágenes>> as ProcesadordeImágenes
+rectangle "==API de la Red Social\n<size:10>[Container: Node.js]</size>\n\nManeja publicaciones, seguidores y contenido multimedia." <<RedSocialVisual.APIdelaRedSocial>> as RedSocialVisual.APIdelaRedSocial
+
+Usuario .[#707070,thickness=2].> RedSocialVisual.AplicaciónWeb : "<color:#707070>Comparte y consume contenido"
+RedSocialVisual.AplicaciónWeb .[#707070,thickness=2].> RedSocialVisual.APIdelaRedSocial : "<color:#707070>Envía solicitudes"
+RedSocialVisual.APIdelaRedSocial .[#707070,thickness=2].> AlmacenamientoMultimedia : "<color:#707070>Almacena multimedia"
+RedSocialVisual.APIdelaRedSocial .[#707070,thickness=2].> CDN : "<color:#707070>Distribuye contenido"
+RedSocialVisual.APIdelaRedSocial .[#707070,thickness=2].> ServiciodeNotificaciones : "<color:#707070>Envía notificaciones"
+RedSocialVisual.APIdelaRedSocial .[#707070,thickness=2].> ProcesadordeImágenes : "<color:#707070>Procesa imágenes"
+@enduml
